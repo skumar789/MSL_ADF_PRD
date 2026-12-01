@@ -16,15 +16,14 @@
 				"userProperties": [],
 				"typeProperties": {
 					"dataset": {
-						"referenceName": "ds_source_folder",
+						"referenceName": "ds_source_folder_AzureFiles",
 						"type": "DatasetReference"
 					},
 					"fieldList": [
 						"childItems"
 					],
 					"storeSettings": {
-						"type": "AzureBlobStorageReadSettings",
-						"recursive": true,
+						"type": "AzureFileStorageReadSettings",
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
@@ -88,17 +87,11 @@
 							"userProperties": [],
 							"typeProperties": {
 								"dataset": {
-									"referenceName": "ds_source_file",
+									"referenceName": "ds_source_file_AzureFiles",
 									"type": "DatasetReference",
 									"parameters": {
-										"FOLDER_PATH": {
-											"value": "@pipeline().parameters.SOURCE_FOLDER",
-											"type": "Expression"
-										},
-										"FILE_NAME": {
-											"value": "@item().name",
-											"type": "Expression"
-										}
+										"FOLDER_PATH": "@pipeline().parameters.SOURCE_FOLDER",
+										"FILE_NAME": "@item().name"
 									}
 								},
 								"fieldList": [
@@ -106,8 +99,7 @@
 									"exists"
 								],
 								"storeSettings": {
-									"type": "AzureBlobStorageReadSettings",
-									"recursive": true,
+									"type": "AzureFileStorageReadSettings",
 									"enablePartitionDiscovery": false
 								},
 								"formatSettings": {
@@ -149,9 +141,8 @@
 											"source": {
 												"type": "BinarySource",
 												"storeSettings": {
-													"type": "AzureBlobStorageReadSettings",
-													"recursive": false,
-													"deleteFilesAfterCompletion": false
+													"type": "AzureFileStorageReadSettings",
+													"recursive": false
 												},
 												"formatSettings": {
 													"type": "BinaryReadSettings"
@@ -167,13 +158,10 @@
 										},
 										"inputs": [
 											{
-												"referenceName": "ds_source_file",
+												"referenceName": "ds_source_file_AzureFiles",
 												"type": "DatasetReference",
 												"parameters": {
-													"FOLDER_PATH": {
-														"value": "@pipeline().parameters.SOURCE_FOLDER",
-														"type": "Expression"
-													},
+													"FOLDER_PATH": "@pipeline().parameters.SOURCE_FOLDER",
 													"FILE_NAME": "@item().name"
 												}
 											}
@@ -183,49 +171,11 @@
 												"referenceName": "ds_target_file",
 												"type": "DatasetReference",
 												"parameters": {
-													"FOLDER_PATH": "archive",
+													"FOLDER_PATH": "@concat('archive/', pipeline().parameters.SOURCE_FOLDER)",
 													"FILE_NAME": "@item().name"
 												}
 											}
 										]
-									},
-									{
-										"name": "DeleteSourceFile",
-										"type": "Delete",
-										"state": "Inactive",
-										"onInactiveMarkAs": "Succeeded",
-										"dependsOn": [
-											{
-												"activity": "CopyToCold",
-												"dependencyConditions": [
-													"Succeeded"
-												]
-											}
-										],
-										"policy": {
-											"timeout": "0.12:00:00",
-											"retry": 0,
-											"retryIntervalInSeconds": 30,
-											"secureOutput": false,
-											"secureInput": false
-										},
-										"userProperties": [],
-										"typeProperties": {
-											"dataset": {
-												"referenceName": "ds_source_file",
-												"type": "DatasetReference",
-												"parameters": {
-													"FOLDER_PATH": "@item().name",
-													"FILE_NAME": "@item().name"
-												}
-											},
-											"enableLogging": true,
-											"storeSettings": {
-												"type": "AzureBlobStorageReadSettings",
-												"recursive": true,
-												"enablePartitionDiscovery": false
-											}
-										}
 									}
 								]
 							}
@@ -241,7 +191,7 @@
 			},
 			"SOURCE_FOLDER": {
 				"type": "string",
-				"defaultValue": "inbound"
+				"defaultValue": "HistoricalBOB"
 			},
 			"TARGET_FOLDER": {
 				"type": "string",
