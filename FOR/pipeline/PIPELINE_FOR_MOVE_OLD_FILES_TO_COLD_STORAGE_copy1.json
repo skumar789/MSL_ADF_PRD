@@ -5,8 +5,6 @@
 			{
 				"name": "GetFileList",
 				"type": "GetMetadata",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -40,8 +38,6 @@
 			{
 				"name": "FilterFilesOnly",
 				"type": "Filter",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "GetFileList",
@@ -65,8 +61,6 @@
 			{
 				"name": "ForEachFiles",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "FilterFilesOnly",
@@ -100,7 +94,7 @@
 									"referenceName": "ds_source_file_AzureFiles",
 									"type": "DatasetReference",
 									"parameters": {
-										"FOLDER_PATH": "@pipeline().parameters.SOURCE_FOLDER",
+										"SOURCE_FOLDER": "@pipeline().parameters.SOURCE_FOLDER",
 										"FILE_NAME": "@item().name"
 									}
 								},
@@ -153,14 +147,7 @@
 												"type": "BinarySource",
 												"storeSettings": {
 													"type": "AzureFileStorageReadSettings",
-													"recursive": true,
-													"modifiedDatetimeEnd": {
-														"value": "@formatDateTime(addDays(utcNow(),-180),'yyyy-MM-ddTHH:mm:ssZ')",
-														"type": "Expression"
-													},
-													"wildcardFolderPath": "\t*",
-													"wildcardFileName": "\t*",
-													"deleteFilesAfterCompletion": false
+													"recursive": true
 												},
 												"formatSettings": {
 													"type": "BinaryReadSettings"
@@ -169,8 +156,7 @@
 											"sink": {
 												"type": "BinarySink",
 												"storeSettings": {
-													"type": "AzureBlobStorageWriteSettings",
-													"copyBehavior": "PreserveHierarchy"
+													"type": "AzureBlobStorageWriteSettings"
 												}
 											},
 											"enableStaging": false
@@ -180,14 +166,24 @@
 												"referenceName": "ds_source_file_AzureFiles",
 												"type": "DatasetReference",
 												"parameters": {
-													"FILE_NAME": "@item().name"
+													"SOURCE_FOLDER": {
+														"value": "@pipeline().parameters.SOURCE_FOLDER",
+														"type": "Expression"
+													},
+													"FILE_NAME": {
+														"value": "@item().name",
+														"type": "Expression"
+													}
 												}
 											}
 										],
 										"outputs": [
 											{
 												"referenceName": "ds_target_file",
-												"type": "DatasetReference"
+												"type": "DatasetReference",
+												"parameters": {
+													"SOURCE_FOLDER": "@pipeline().parameters.SOURCE_FOLDER"
+												}
 											}
 										]
 									}
@@ -200,6 +196,8 @@
 			{
 				"name": "CopyToColdRecursive",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -253,7 +251,7 @@
 		"parameters": {
 			"DAYS_OLD": {
 				"type": "int",
-				"defaultValue": 180
+				"defaultValue": 30
 			},
 			"SOURCE_FOLDER": {
 				"type": "string"
