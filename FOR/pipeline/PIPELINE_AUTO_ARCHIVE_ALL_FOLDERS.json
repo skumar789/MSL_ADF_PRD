@@ -24,6 +24,7 @@
 					],
 					"storeSettings": {
 						"type": "AzureFileStorageReadSettings",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
@@ -88,8 +89,14 @@
 								},
 								"waitOnCompletion": true,
 								"parameters": {
-									"DAYS_OLD": "@pipeline().parameters.DAYS_OLD",
-									"SOURCE_FOLDER": "@item().name",
+									"DAYS_OLD": {
+										"value": "@pipeline().parameters.DAYS_OLD",
+										"type": "Expression"
+									},
+									"SOURCE_FOLDER": {
+										"value": "@item().name",
+										"type": "Expression"
+									},
 									"TARGET_FOLDER": "archive"
 								}
 							}
@@ -101,7 +108,7 @@
 		"parameters": {
 			"DAYS_OLD": {
 				"type": "int",
-				"defaultValue": 1
+				"defaultValue": 180
 			}
 		},
 		"annotations": []

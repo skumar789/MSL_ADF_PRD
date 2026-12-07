@@ -5,6 +5,8 @@
 			{
 				"name": "GetFileList",
 				"type": "GetMetadata",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -38,6 +40,8 @@
 			{
 				"name": "FilterFilesOnly",
 				"type": "Filter",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "GetFileList",
@@ -61,6 +65,8 @@
 			{
 				"name": "ForEachFiles",
 				"type": "ForEach",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "FilterFilesOnly",
@@ -210,10 +216,11 @@
 							"type": "AzureFileStorageReadSettings",
 							"recursive": true,
 							"modifiedDatetimeEnd": {
-								"value": "@formatDateTime(addDays(utcNow(), mul(pipeline().parameters.DAYS_OLD, -1)), 'yyyy-MM-ddTHH:mm:ssZ')",
+								"value": "@formatDateTime(addDays(utcNow(),-180),'yyyy-MM-ddTHH:mm:ssZ')",
 								"type": "Expression"
 							},
-							"wildcardFileName": "\t*",
+							"wildcardFolderPath": "*",
+							"wildcardFileName": "*",
 							"deleteFilesAfterCompletion": false
 						},
 						"formatSettings": {
