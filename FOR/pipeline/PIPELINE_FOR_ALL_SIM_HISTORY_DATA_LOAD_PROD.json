@@ -13624,6 +13624,7 @@
 					},
 					"sink": {
 						"type": "SqlServerSink",
+						"preCopyScript": "TRUNCATE  TABLE SIM_103.SIM_AETNA_GS_MA_POLICY_DETAILS_HISTORY",
 						"writeBehavior": "insert",
 						"sqlWriterUseTableLock": false
 					},
@@ -14133,6 +14134,18 @@
 									"name": "FILE_RECORD_BIRTH_DATE",
 									"type": "String",
 									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
 								}
 							},
 							{
@@ -14747,6 +14760,8 @@
 			{
 				"name": "SIM_AETNA_SM_MA_POLICY_DETAILS",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "SIM_AETNA_GS_MA_POLICY_DETAILS",
@@ -14766,12 +14781,12 @@
 				"typeProperties": {
 					"source": {
 						"type": "SqlServerSource",
-						"sqlReaderQuery": "SELECT *\nFROM SIM_103.SIM_AETNA_SM_MA_POLICY_DETAILS\nWHERE RECORD_LOAD_DATE = (\n    SELECT MAX(RECORD_LOAD_DATE)\n    FROM SIM_103.SIM_AETNA_SM_MA_POLICY_DETAILS\n);",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
 					"sink": {
 						"type": "SqlServerSink",
+						"preCopyScript": "TRUNCATE  TABLE SIM_103.SIM_AETNA_SM_MA_POLICY_DETAILS_HISTORY",
 						"writeBehavior": "insert",
 						"sqlWriterUseTableLock": false
 					},
@@ -15123,6 +15138,18 @@
 								},
 								"sink": {
 									"name": "FILE_RECORD_BIRTH_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
 									"type": "Date",
 									"physicalType": "date"
 								}
@@ -15177,6 +15204,7 @@
 					},
 					"sink": {
 						"type": "SqlServerSink",
+						"preCopyScript": "TRUNCATE  TABLE SIM_103.SIM_CIGNA_GS_MA_POLICY_DETAILS_HISTORY",
 						"writeBehavior": "insert",
 						"sqlWriterUseTableLock": false
 					},
@@ -15770,6 +15798,18 @@
 									"name": "FILE_RECORD_BIRTH_DATE",
 									"type": "String",
 									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
 								}
 							},
 							{
@@ -16083,71 +16123,255 @@
 								}
 							},
 							{
-								"sink": {
-									"name": "APPLICATION_NAME",
+								"source": {
+									"name": "AGENT_TIN",
 									"type": "String",
 									"physicalType": "varchar"
-								}
-							},
-							{
+								},
 								"sink": {
-									"name": "ENROLLMENT_TYPE",
+									"name": "AGENT_TIN",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
 								"source": {
-									"name": "AGENT_NPN",
+									"name": "AGENT_ENCRYPTED_TIN",
 									"type": "String",
 									"physicalType": "varchar"
 								},
 								"sink": {
-									"name": "AGENT_NPN",
+									"name": "AGENT_ENCRYPTED_TIN",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "AGENT_MEDISYS_ID",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "CURRENT_AGENT_ID",
+									"name": "AGENT_MEDISYS_ID",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "AGENT_PARENT_TIN",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "MEDICARE_NUMBER",
+									"name": "AGENT_PARENT_TIN",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "AGENT_PARENT_ENCRYPTED_TIN",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "MEMBER_ID",
+									"name": "AGENT_PARENT_ENCRYPTED_TIN",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "AGENT_FIRST_NAME",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "FIRST_NAME",
+									"name": "AGENT_FIRST_NAME",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "AGENT_LAST_NAME",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "LAST_NAME",
+									"name": "AGENT_LAST_NAME",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "SOURCE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "APPLICANT_SIGNED_DATE",
-									"type": "Date",
-									"physicalType": "date"
+									"name": "SOURCE",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "BENEFICIARY_FIRST_NAME",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "BENEFICIARY_FIRST_NAME",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "BENEFICIARY_LAST_NAME",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "BENEFICIARY_LAST_NAME",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "BENEFICIARY_MID_INITIAL",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "BENEFICIARY_MID_INITIAL",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ADDRESS_1",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "ADDRESS_1",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ADDRESS_2",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "ADDRESS_2",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "STATE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "STATE",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "CITY",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "CITY",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ZIP_CODE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "ZIP_CODE",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "COUNTY",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "COUNTY",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "MEMBER_PHONE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "MEMBER_PHONE",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "HCID",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "HCID",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "BENEFICIARY_CLAIM_NUMBER",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "BENEFICIARY_CLAIM_NUMBER",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "PRODUCT_DESCRIPTION",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "PRODUCT_DESCRIPTION",
+									"type": "String",
+									"physicalType": "varchar"
 								}
 							},
 							{
@@ -16158,104 +16382,138 @@
 								},
 								"sink": {
 									"name": "EFFECTIVE_DATE",
-									"type": "Date",
-									"physicalType": "date"
-								}
-							},
-							{
-								"sink": {
-									"name": "DISENROLL_EFFECTIVE_DATE",
-									"type": "Date",
-									"physicalType": "date"
-								}
-							},
-							{
-								"sink": {
-									"name": "STATUS",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "PRODUCT_TYPE_DESCRIPTION",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "SEP_CODE",
+									"name": "PRODUCT_TYPE_DESCRIPTION",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "TERM_DATE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "RESIDENTIAL_ADDRESS",
+									"name": "TERM_DATE",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "CONTRACT",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "RESIDENTIAL_CITY",
+									"name": "CONTRACT",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "APPLICATION_RECEIVED_DATE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "RESIDENTIAL_STATE",
+									"name": "APPLICATION_RECEIVED_DATE",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "CHANGE_TYPE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "RESIDENTIAL_ZIP_CODE",
+									"name": "CHANGE_TYPE",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "ENROLLMENT_STATUS",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "RESIDENTIAL_COUNTY",
+									"name": "ENROLLMENT_STATUS",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "AGENT_DATA_SOURCE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "APPLICATION_TYPE",
+									"name": "AGENT_DATA_SOURCE",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "OEC_CONFIRMATION_NUMBER",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "CURRENT_AGENT_NAME",
+									"name": "OEC_CONFIRMATION_NUMBER",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "STATUS_REASON",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "APPLICATION_CREATED_BY",
+									"name": "STATUS_REASON",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
+								"source": {
+									"name": "STATUS_REASON_DESCRIPTION",
+									"type": "String",
+									"physicalType": "varchar"
+								},
 								"sink": {
-									"name": "GA",
+									"name": "STATUS_REASON_DESCRIPTION",
 									"type": "String",
 									"physicalType": "varchar"
 								}
 							},
 							{
-								"sink": {
-									"name": "MGA",
+								"source": {
+									"name": "RECORD_STATUS",
 									"type": "String",
 									"physicalType": "varchar"
-								}
-							},
-							{
+								},
 								"sink": {
-									"name": "PRODUCT",
+									"name": "RECORD_STATUS",
 									"type": "String",
 									"physicalType": "varchar"
 								}
@@ -16274,26 +16532,206 @@
 							},
 							{
 								"source": {
+									"name": "PBP",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "PBP",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "SEGMENT_ID",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "SEGMENT_ID",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "GROUP_NUMBER",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "GROUP_NUMBER",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "SUB_GROUP_NUMBER",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "SUB_GROUP_NUMBER",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "OSB_PACKAGE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "OSB_PACKAGE",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "SALES_TYPE",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "SALES_TYPE",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_2",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_2",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_2",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_2",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_3",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_3",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_3",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_3",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_4",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_4",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_4",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_4",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_5",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_5",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_5",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_5",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_6",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_NAME_HIERARCHY_6",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_6",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_PARENT_TIN_HIERARCHY_6",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
 									"name": "FILE_RECORD_BIRTH_DATE",
 									"type": "String",
 									"physicalType": "varchar"
 								},
 								"sink": {
 									"name": "FILE_RECORD_BIRTH_DATE",
-									"type": "Date",
-									"physicalType": "date"
-								}
-							},
-							{
-								"source": {
-									"name": "AGENCY_ID",
 									"type": "String",
-									"physicalType": "nvarchar"
-								},
-								"sink": {
-									"name": "AGENCY_ID",
-									"type": "String",
-									"physicalType": "nvarchar"
+									"physicalType": "varchar"
 								}
 							},
 							{
@@ -16310,38 +16748,62 @@
 							},
 							{
 								"source": {
-									"name": "RECORD_LOADED_BY",
+									"name": "AGENT_NPN",
 									"type": "String",
-									"physicalType": "char"
+									"physicalType": "varchar"
 								},
 								"sink": {
-									"name": "RECORD_LOADED_BY",
+									"name": "AGENT_NPN",
 									"type": "String",
-									"physicalType": "char"
+									"physicalType": "varchar"
 								}
 							},
 							{
 								"source": {
-									"name": "RECORD_DATA_SOURCE",
+									"name": "AGENCY",
 									"type": "String",
-									"physicalType": "char"
+									"physicalType": "varchar"
 								},
 								"sink": {
-									"name": "RECORD_DATA_SOURCE",
+									"name": "AGENCY",
 									"type": "String",
-									"physicalType": "char"
+									"physicalType": "varchar"
 								}
 							},
 							{
 								"source": {
-									"name": "RECORD_FLAG_STATUS",
-									"type": "String",
-									"physicalType": "char"
+									"name": "DOB",
+									"type": "Date",
+									"physicalType": "date"
 								},
 								"sink": {
-									"name": "RECORD_FLAG_STATUS",
+									"name": "DOB",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "CONTRACT_AGE",
 									"type": "String",
-									"physicalType": "char"
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "CONTRACT_AGE",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AGENT_NPN_1",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AGENT_NPN_1",
+									"type": "String",
+									"physicalType": "varchar"
 								}
 							}
 						],
@@ -16368,6 +16830,8 @@
 			{
 				"name": "SIM_ELEVANCE_SM_MA_POLICY_DETAILS",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "SIM_ELEVANCE_GS_MA_POLICY_DETAILS",
@@ -16387,12 +16851,12 @@
 				"typeProperties": {
 					"source": {
 						"type": "SqlServerSource",
-						"sqlReaderQuery": "SELECT *\nFROM SIM_103.SIM_ELEVANCE_SM_MA_POLICY_DETAILS\nWHERE RECORD_LOAD_DATE = (\n    SELECT MAX(RECORD_LOAD_DATE)\n    FROM SIM_103.SIM_ELEVANCE_SM_MA_POLICY_DETAILS\n);",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
 					"sink": {
 						"type": "SqlServerSink",
+						"preCopyScript": "TRUNCATE  TABLE SIM_103.SIM_ELEVANCE_SM_MA_POLICY_DETAILS_HISTORY",
 						"writeBehavior": "insert",
 						"sqlWriterUseTableLock": false
 					},
@@ -16888,6 +17352,18 @@
 								},
 								"sink": {
 									"name": "FILE_RECORD_BIRTH_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
 									"type": "Date",
 									"physicalType": "date"
 								}
@@ -16942,6 +17418,7 @@
 					},
 					"sink": {
 						"type": "SqlServerSink",
+						"preCopyScript": "TRUNCATE  TABLE SIM_103.SIM_HUMANA_TELESALES_GS_MA_DIFF_POLICY_DETAILS_HISTORY",
 						"writeBehavior": "insert",
 						"sqlWriterUseTableLock": false
 					},
@@ -17295,6 +17772,18 @@
 									"name": "FILE_RECORD_BIRTH_DATE",
 									"type": "String",
 									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
 								}
 							}
 						],
@@ -17701,6 +18190,18 @@
 									"name": "FILE_RECORD_BIRTH_DATE",
 									"type": "String",
 									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
 								}
 							},
 							{
@@ -18183,6 +18684,18 @@
 							},
 							{
 								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
 									"name": "AGENCY_NAME",
 									"type": "String",
 									"physicalType": "varchar"
@@ -18241,6 +18754,8 @@
 			{
 				"name": "SIM_HUMANA_TELESALES_SM_MA_EP10_POLICY_DETAILS",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "SIM_HUMANA_TELESALES_GS_MA_EP7_POLICY_DETAILS",
@@ -18260,12 +18775,12 @@
 				"typeProperties": {
 					"source": {
 						"type": "SqlServerSource",
-						"sqlReaderQuery": "SELECT *\nFROM SIM_103.SIM_HUMANA_TELESALES_SM_MA_EP10_POLICY_DETAILS\nWHERE RECORD_LOAD_DATE = (\n    SELECT MAX(RECORD_LOAD_DATE)\n    FROM SIM_103.SIM_HUMANA_TELESALES_SM_MA_EP10_POLICY_DETAILS\n);",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
 					"sink": {
 						"type": "SqlServerSink",
+						"preCopyScript": "TRUNCATE  TABLE SIM_103.SIM_HUMANA_TELESALES_SM_MA_EP10_POLICY_DETAILS_HISTORY",
 						"writeBehavior": "insert",
 						"sqlWriterUseTableLock": false
 					},
@@ -18619,6 +19134,18 @@
 									"name": "MEMBER_PHONE",
 									"type": "String",
 									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
 								}
 							},
 							{
@@ -19089,6 +19616,18 @@
 							},
 							{
 								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
 									"name": "SEP_REASON_CD",
 									"type": "String",
 									"physicalType": "varchar"
@@ -19513,6 +20052,18 @@
 								},
 								"sink": {
 									"name": "FILE_RECORD_BIRTH_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
 									"type": "Date",
 									"physicalType": "date"
 								}
@@ -20369,6 +20920,18 @@
 							},
 							{
 								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
 									"name": "POLICY_ID",
 									"type": "String",
 									"physicalType": "varchar"
@@ -20975,6 +21538,18 @@
 									"name": "FILE_RECORD_BIRTH_DATE",
 									"type": "String",
 									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
 								}
 							},
 							{
@@ -21631,6 +22206,18 @@
 								},
 								"sink": {
 									"name": "FILE_RECORD_BIRTH_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
 									"type": "Date",
 									"physicalType": "date"
 								}
@@ -22472,6 +23059,18 @@
 									"type": "Date",
 									"physicalType": "date"
 								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								}
 							}
 						],
 						"typeConversion": true,
@@ -23153,6 +23752,18 @@
 									"name": "FILE_RECORD_BIRTH_DATE",
 									"type": "String",
 									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "RECORD_LOAD_DATE",
+									"type": "Date",
+									"physicalType": "date"
 								}
 							}
 						],
