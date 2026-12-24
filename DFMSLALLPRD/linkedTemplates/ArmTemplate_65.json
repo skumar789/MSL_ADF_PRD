@@ -13,6 +13,138 @@
 	},
 	"resources": [
 		{
+			"name": "[concat(parameters('factoryName'), '/SIM_DIRECTCARRIER_ZING_GS_MA_WEEKLY_FEED_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "Sftp1_connections_ALL_FEED",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "SftpLocation",
+						"fileName": "SIM_DIRECTCARRIER_ZING_GS_MA_WEEKLY_FEED_PRD.txt",
+						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/SIM"
+					},
+					"columnDelimiter": "\t",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "MEMBER_ID\tMBI\tMEMBER_FIRST_NAME\tMEMBER_LAST_NAME\tSTREET_ADDRESS\tCITY\tSTATE\tZIP\tPHONE\tMEMBER_DOB\tCYCLE_YEAR\tAPPLICATION_DATE\tEFFECTIVE_DATE\tTERMINATION_DATE\tTERM_REASON\tCMS_CONTRACT\tPLAN_NUMBER\tPLAN_NAME\tPRIOR_PLAN_TYPE\tCURRENT_MEMBER_YEAR\tBROKER_NAME\tBROKER_NPN\tFILE_RECORD_BIRTH_DATE",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_ELEVANCE_AC_COMMISSION_DETAILS')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "UPLINE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "CLIENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PRODUCT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "DUE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "NUMBER_OF_MONTHS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_ELEVANCE_AC_COMMISSION_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/SIM_ELEVANCE_AC_COMMISSION_FEED_PRD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -2916,198 +3048,6 @@
 				"typeProperties": {
 					"schema": "SIM_103",
 					"table": "SIM_ELEVANCE_SM_MA_POLICY_DETAILS_HISTORY"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_ELEVANCE_SM_MA_WEEKLY_FEED_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "SIM_ELEVANCE_SM_MA_WEEKLY_FEED_PRD.txt",
-						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM_Medicare"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "NPN\tAGENT_TIN\tAGENT_ENCRYPTED_TIN\tAGENT_MEDISYS_ID\tAGENT_FIRST_NAME\tAGENT_LAST_NAME\tSOURCE\tBENEFICIARY_FIRST_NAME\tBENEFICIARY_LAST_NAME\tBENEFICIARY_MID_INITIAL\tADDRESS_1\tADDRESS_2\tCITY\tSTATE\tZIP_CODE\tCOUNTY\tMEMBER_PHONE\tHCID\tBENEFICIARY_CLAIM_NUMBER\tPRODUCT_DESCRIPTION\tPRODUCT_TYPE_DESCRIPTION\tEFFECTIVE_DATE\tTERM_DATE\tCONTRACT\tAPPLICATION_RECEIVED_DATE\tCHANGE_TYPE\tENROLLMENT_STATUS\tAGENT_DATA_SOURCE\tOEC_CONFIRMATION_NUMBER\tSTATUS_REASON\tSTATUS_REASON_DESCRIPTION\tRECORD_STATUS\tPRODUCT_TYPE\tPBP\tSEGMENT_ID\tGROUP_NUMBER\tSUB_GROUP_NUMBER\tOSB_PACKAGE\tSALES_TYPE\tFILE_RECORD_BIRTHDATE",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_ELEVANCE_SUMMARY_SM_MA_COMMISSION_DETAILS')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "TRACKING_CODE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCER_NUMBER",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE",
-						"type": "varchar"
-					},
-					{
-						"name": "TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "POLICY_NUMBER",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "CO",
-						"type": "varchar"
-					},
-					{
-						"name": "NAME_GROUP_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEDICARE_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "RATE_EFFECTIVE_DATE",
-						"type": "date"
-					},
-					{
-						"name": "TIER_LEVEL",
-						"type": "varchar"
-					},
-					{
-						"name": "AOR_CHANGE",
-						"type": "varchar"
-					},
-					{
-						"name": "RATE",
-						"type": "varchar"
-					},
-					{
-						"name": "RATE_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "SPLIT_AMT",
-						"type": "varchar"
-					},
-					{
-						"name": "DUE_DATE",
-						"type": "date"
-					},
-					{
-						"name": "MO",
-						"type": "varchar"
-					},
-					{
-						"name": "DAYS",
-						"type": "varchar"
-					},
-					{
-						"name": "ADV_BAL",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "STL_TO_DT_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "STL_TO_DT_COMMISSION",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMENTS",
-						"type": "varchar"
-					},
-					{
-						"name": "TOTAL_COMMISSION_BY_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "TOTAL_COMMISSION_BY_PRODUCER",
-						"type": "varchar"
-					},
-					{
-						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_ELEVANCE_SUMMARY_SM_MA_COMMISSION_DETAILS"
 				}
 			},
 			"dependsOn": []

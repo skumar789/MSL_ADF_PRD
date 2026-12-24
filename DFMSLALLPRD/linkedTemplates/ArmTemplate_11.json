@@ -3509,12 +3509,12 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ABI_FHCP_WEEKLY_DETAILS_UAT')]",
+			"name": "[concat(parameters('factoryName'), '/ABI_FHCP_WEEKLY_DETAILS_HISTORY_KPI_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
+					"referenceName": "E2EIS_PROD_HISTORY",
 					"type": "LinkedServiceReference"
 				},
 				"annotations": [],
@@ -3526,27 +3526,83 @@
 						"precision": 19
 					},
 					{
-						"name": "GROUP_NUMBER",
+						"name": "SUBSCRIBER_ID",
 						"type": "varchar"
 					},
 					{
-						"name": "PLAN_CODE",
+						"name": "ISSUER_SUBSCRIBER_ID",
 						"type": "varchar"
 					},
 					{
-						"name": "PLAN_TYPE_DESCRIPTION",
+						"name": "ACCOUNT_NUMBER",
 						"type": "varchar"
 					},
 					{
-						"name": "BEGIN_COMMISSION_DATE",
+						"name": "LAST_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "END_COMMISSION_DATE",
+						"name": "FIRST_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "AGENT_FIRST_NAME",
+						"name": "DATE_OF_BIRTH",
+						"type": "varchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ACTIVE_MEMBERS",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
 						"type": "varchar"
 					},
 					{
@@ -3554,59 +3610,59 @@
 						"type": "varchar"
 					},
 					{
-						"name": "MEMBER_NUMBER",
+						"name": "AGENT_FIRST_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "MEMBER_FIRST_NAME",
+						"name": "BROKER_ID",
 						"type": "varchar"
 					},
 					{
-						"name": "MEMBER_LAST_NAME",
+						"name": "NPN",
 						"type": "varchar"
 					},
 					{
-						"name": "ELIGIBILITY_BEGIN_DATE",
+						"name": "AGENCY_NUMBER",
 						"type": "varchar"
 					},
 					{
-						"name": "ELIGIBILITY_END_DATE",
+						"name": "AGENCY_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "COMMISSION_PAID",
+						"name": "GENERAL_AGENCY_NUMBER",
 						"type": "varchar"
 					},
 					{
-						"name": "COMMISSION_ADJUSTMENT",
+						"name": "GENERAL_AGENCY_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "ADJ_REASON_RECOVERY",
+						"name": "BILLING_STATUS",
 						"type": "varchar"
 					},
 					{
-						"name": "RECOVERY_TERM_DT_EFFECTIVE_DATE",
+						"name": "PAID_THROUGH_DATE",
 						"type": "varchar"
 					},
 					{
-						"name": "MEMBER_DOB",
+						"name": "RECURRING_PAYMENT_STATUS",
 						"type": "varchar"
 					},
 					{
-						"name": "MEMBER_AGE",
+						"name": "RECURRING_PAYMENT_FREQUENCY",
 						"type": "varchar"
 					},
 					{
-						"name": "NEW_RENEWAL",
+						"name": "RECURRING_PAYMENT_START_DATE",
 						"type": "varchar"
 					},
 					{
-						"name": "GA_OVERRIDE",
+						"name": "APPLICATION_TYPE",
 						"type": "varchar"
 					},
 					{
-						"name": "BALANCE_BACKWARD",
+						"name": "MEDICARE_NUMBER",
 						"type": "varchar"
 					},
 					{
@@ -3633,39 +3689,222 @@
 				],
 				"typeProperties": {
 					"schema": "ABI_101",
-					"table": "ABI_FHCP_WEEKLY_DETAILS"
+					"table": "ABI_NEW_FHCP_WEEKLY_DETAILS_HISTORY"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ABI_FHCP_WEEKLY_FEED_APP_PROD')]",
+			"name": "[concat(parameters('factoryName'), '/ABI_FHCP_WEEKLY_DETAILS_HISTORY_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
+					"referenceName": "E2EIS_PROD_HISTORY",
 					"type": "LinkedServiceReference"
 				},
 				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "ABI_FHCP_WEEKLY_FEED_PRD.txt",
-						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/ABI"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
+				"type": "SqlServerTable",
 				"schema": [
 					{
-						"name": "GROUP_NUMBER\tPLAN_CODE\tPLAN_TYPE_DESCRIPTION\tBEGIN_COMMISSION_DATE\tEND_COMMISSION_DATE\tAGENT_FIRST_NAME\tAGENT_LAST_NAME\tMEMBER_NUMBER\tMEMBER_FIRST_NAME\tMEMBER_LAST_NAME\tELIGIBILITY_BEGIN_DATE\tELIGIBILITY_END_DATE\tCOMMISSION_PAID\tCOMMISSION_ADJUSTMENT\tADJ_REASON_RECOVERY\tRECOVERY_TERM_DT_EFFECTIVE_DATE\tMEMBER_DOB\tMEMBER_AGE\tNEW_RENEWAL\tGA_OVERRIDE\tBALANCE_BACKWARD\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
-						"type": "String"
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ISSUER_MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ACCOUNT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "DOB",
+						"type": "varchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "SPOKEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITTEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "ENROLLMENT_TAG",
+						"type": "varchar"
+					},
+					{
+						"name": "ATTESTATION_INDICATOR",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_TERM_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_FREQUENCY",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "smallint",
+						"precision": 5
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
 					}
-				]
+				],
+				"typeProperties": {
+					"schema": "ABI_101",
+					"table": "ABI_FHCP_WEEKLY_DETAILS_HISTORY"
+				}
 			},
 			"dependsOn": []
 		}
