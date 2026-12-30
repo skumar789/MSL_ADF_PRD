@@ -13,1168 +13,7 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/SIM_HUMANA_TELESALES_SM_MA_EP7_WEEKLY_FEED_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "SIM_HUMANA_TELESALES_SM_MA_EP7_WEEKLY_FEED_PRD.txt",
-						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM_Medicare"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "PARTNER\tREGION\tMARKET\tAGENT\tAGENT_SAN\tAGENCY_SAN\tNPN\tSIGN_TYPE\tTRANSACTION_DATE\tDOCUMENT_ID\tMEMBER\tUMID\tMEDICARE_IDENTIFIER\tSTATE\tCOUNTY\tPRODUCT_DESCRIPTION\tPLAN_NAME\tEFFECTIVE_DATE\tENROLLMENT_TYPE\tCOMPLETE_YEAR\tAPP_SYSTEM\tPROVIDER_ID\tPROVIDER_NAME\tNEW_P2P\tMEMBER_CITY_NAME\tMEMBER_ZIP_CODE\tSTATUS\tSTATUS_REASON\tSTATUS_DATE\tRX_CONSENT_RESPONSE\tMEMBER_PHONE\tSEP_REASON_CD\tFILE_RECORD_BIRTH_DATE",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_ISSUE_CODE_app')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "SIM ISSUE CODE.txt",
-						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/ABI"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "CLIENT_ISSUE_CODE\tCLIENT_AGENCY_NAME\tUPDATE_CLIENT_ISSUE_CODE",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_KPI_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"tablename": {
-						"type": "string"
-					},
-					"schemaname": {
-						"type": "string"
-					}
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [],
-				"typeProperties": {
-					"schema": {
-						"value": "@dataset().SchemaName",
-						"type": "Expression"
-					},
-					"table": {
-						"value": "@dataset().tablename",
-						"type": "Expression"
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_KPI_DEV')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "E2EIS_DEV",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"tablename": {
-						"type": "string"
-					},
-					"schemaname": {
-						"type": "string"
-					}
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [],
-				"typeProperties": {
-					"schema": {
-						"value": "@dataset().schemaname",
-						"type": "Expression"
-					},
-					"table": {
-						"value": "@dataset().tablename",
-						"type": "Expression"
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_KPI_TEST')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "E2EIS_TEST",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"tablename": {
-						"type": "string"
-					}
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": {
-						"value": "@dataset().tablename",
-						"type": "Expression"
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_KPI_UAT')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"tablename": {
-						"type": "string"
-					},
-					"schemaname": {
-						"type": "string"
-					}
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [],
-				"typeProperties": {
-					"schema": {
-						"value": "@dataset().schemaname",
-						"type": "Expression"
-					},
-					"table": {
-						"value": "@dataset().tablename",
-						"type": "Expression"
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MEDICARE_AGENCY_ANNUAL_RATE_DETAILS_APP_PRD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CARRIER",
-						"type": "varchar"
-					},
-					{
-						"name": "ADMIN_LEVEL",
-						"type": "varchar"
-					},
-					{
-						"name": "RATE_PRODUCT_MARKET",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE_GEOGRAPHY",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_CATEGORY",
-						"type": "varchar"
-					},
-					{
-						"name": "EXPECTED_RATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYMENT_METHOD",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_RULE",
-						"type": "varchar"
-					},
-					{
-						"name": "BUILD_STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "SOURCE_NOTE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "smallint",
-						"precision": 5
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MEDICARE_AGENCY_ANNUAL_RATE_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MEDICARE_AGENCY_ANNUAL_RATE_DETAILS_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CARRIER",
-						"type": "varchar"
-					},
-					{
-						"name": "ADMIN_LEVEL",
-						"type": "varchar"
-					},
-					{
-						"name": "RATE_PRODUCT_MARKET",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE_GEOGRAPHY",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_CATEGORY",
-						"type": "varchar"
-					},
-					{
-						"name": "EXPECTED_RATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYMENT_METHOD",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_RULE",
-						"type": "varchar"
-					},
-					{
-						"name": "BUILD_STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "SOURCE_NOTE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "smallint",
-						"precision": 5
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MEDICARE_AGENCY_ANNUAL_RATE_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MEDICARE_AGENCY_ANNUAL_RATE_DETAILS_UAT')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CARRIER",
-						"type": "varchar"
-					},
-					{
-						"name": "ADMIN_LEVEL",
-						"type": "varchar"
-					},
-					{
-						"name": "RATE_PRODUCT_MARKET",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE_GEOGRAPHY",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_CATEGORY",
-						"type": "varchar"
-					},
-					{
-						"name": "EXPECTED_RATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYMENT_METHOD",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_RULE",
-						"type": "varchar"
-					},
-					{
-						"name": "BUILD_STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "SOURCE_NOTE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "smallint",
-						"precision": 5
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MEDICARE_AGENCY_ANNUAL_RATE_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MEDICARE_AGENCY_ANNUAL_RATE_FEED_PRD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "SIM_MEDICARE_AGENCY_ANNUAL_RATE_FEED_PRD.txt",
-						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/SIM"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "CARRIER\tADMIN_LEVEL\tRATE_PRODUCT_MARKET\tSTATE_GEOGRAPHY\tCOMPENSATION_CATEGORY\tEXPECTED_RATE\tPAYMENT_METHOD\tEFFECTIVE_RULE\tBUILD_STATUS\tSOURCE_NOTE",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_ACTIVE_POLICY_DETAILS_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "BROKER_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS1",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS2",
-						"type": "varchar"
-					},
-					{
-						"name": "CITY",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE",
-						"type": "varchar"
-					},
-					{
-						"name": "ZIP",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE2",
-						"type": "varchar"
-					},
-					{
-						"name": "DOB",
-						"type": "varchar"
-					},
-					{
-						"name": "GENDER",
-						"type": "varchar"
-					},
-					{
-						"name": "APPLICATION_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "TOTAL_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_THROUGH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "NET_DUE_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "SCHEDULED_TERM_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "HIX_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SUBSCRIBER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_BUSSINESS_PHONE",
-						"type": "varchar"
-					},
-					{
-						"name": "ORIGINAL_EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_START_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					},
-					{
-						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MOLINA_ACTIVE_POLICY_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_ACTIVE_POLICY_DETAILS_DEV')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "E2EIS_DEV",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "BROKER_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS1",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS2",
-						"type": "varchar"
-					},
-					{
-						"name": "CITY",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE",
-						"type": "varchar"
-					},
-					{
-						"name": "ZIP",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE2",
-						"type": "varchar"
-					},
-					{
-						"name": "DOB",
-						"type": "varchar"
-					},
-					{
-						"name": "GENDER",
-						"type": "varchar"
-					},
-					{
-						"name": "APPLICATION_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "TOTAL_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_THROUGH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "NET_DUE_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "SCHEDULED_TERM_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "HIX_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SUBSCRIBER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_BUSSINESS_PHONE",
-						"type": "varchar"
-					},
-					{
-						"name": "ORIGINAL_EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_START_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					},
-					{
-						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "RELATIONSHIP",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MOLINA_ACTIVE_POLICY_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_ACTIVE_POLICY_DETAILS_HISTORY_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "BROKER_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS1",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS2",
-						"type": "varchar"
-					},
-					{
-						"name": "CITY",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE",
-						"type": "varchar"
-					},
-					{
-						"name": "ZIP",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE2",
-						"type": "varchar"
-					},
-					{
-						"name": "DOB",
-						"type": "varchar"
-					},
-					{
-						"name": "GENDER",
-						"type": "varchar"
-					},
-					{
-						"name": "APPLICATION_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "TOTAL_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_THROUGH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "NET_DUE_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "SCHEDULED_TERM_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "HIX_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SUBSCRIBER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_BUSSINESS_PHONE",
-						"type": "varchar"
-					},
-					{
-						"name": "ORIGINAL_EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_START_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					},
-					{
-						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MOLINA_ACTIVE_POLICY_DETAILS_HISTORY"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_ACTIVE_POLICY_DETAILS_HISTORY_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "E2EIS_PROD_HISTORY",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "BROKER_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS1",
-						"type": "varchar"
-					},
-					{
-						"name": "ADDRESS2",
-						"type": "varchar"
-					},
-					{
-						"name": "CITY",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE",
-						"type": "varchar"
-					},
-					{
-						"name": "ZIP",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE2",
-						"type": "varchar"
-					},
-					{
-						"name": "DOB",
-						"type": "varchar"
-					},
-					{
-						"name": "GENDER",
-						"type": "varchar"
-					},
-					{
-						"name": "APPLICATION_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "TOTAL_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_THROUGH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "NET_DUE_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "SCHEDULED_TERM_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "HIX_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SUBSCRIBER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_BUSSINESS_PHONE",
-						"type": "varchar"
-					},
-					{
-						"name": "ORIGINAL_EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_START_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					},
-					{
-						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "RELATIONSHIP",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MOLINA_ACTIVE_POLICY_DETAILS_HISTORY"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_ACTIVE_POLICY_DETAILS_PRD')]",
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_COMMISSION_DETAILS_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1191,15 +30,35 @@
 						"precision": 19
 					},
 					{
-						"name": "BROKER_NPN",
+						"name": "GROUP_NUMBER",
 						"type": "varchar"
 					},
 					{
-						"name": "BROKER_FIRST_NAME",
+						"name": "PLAN_CODE",
 						"type": "varchar"
 					},
 					{
-						"name": "BROKER_LAST_NAME",
+						"name": "PLAN_TYPE_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "BEGIN_COMMISSION_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "END_COMMISSION_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_NUMBER",
 						"type": "varchar"
 					},
 					{
@@ -1211,39 +70,23 @@
 						"type": "varchar"
 					},
 					{
-						"name": "ADDRESS1",
+						"name": "ELIGIBILITY_BEGIN_DATE",
 						"type": "varchar"
 					},
 					{
-						"name": "ADDRESS2",
+						"name": "ELIGIBILITY_END_DATE",
 						"type": "varchar"
 					},
 					{
-						"name": "CITY",
+						"name": "COMMISSION_PAID",
 						"type": "varchar"
 					},
 					{
-						"name": "STATE",
+						"name": "COMMISSION_ADJUSTMENT",
 						"type": "varchar"
 					},
 					{
-						"name": "ZIP",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE2",
-						"type": "varchar"
-					},
-					{
-						"name": "DOB",
-						"type": "varchar"
-					},
-					{
-						"name": "GENDER",
-						"type": "varchar"
-					},
-					{
-						"name": "APPLICATION_DATE",
+						"name": "ADJ_REASON",
 						"type": "varchar"
 					},
 					{
@@ -1251,63 +94,15 @@
 						"type": "varchar"
 					},
 					{
-						"name": "PRODUCT",
+						"name": "MEMBER_DOB",
 						"type": "varchar"
 					},
 					{
-						"name": "END_DATE",
+						"name": "MEMBER_AGE",
 						"type": "varchar"
 					},
 					{
-						"name": "STATUS",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "TOTAL_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_THROUGH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "NET_DUE_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "SCHEDULED_TERM_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "HIX_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SUBSCRIBER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_BUSSINESS_PHONE",
-						"type": "varchar"
-					},
-					{
-						"name": "ORIGINAL_EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_START_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_END_DATE",
+						"name": "NEW_RENEWAL",
 						"type": "varchar"
 					},
 					{
@@ -1333,131 +128,13 @@
 				],
 				"typeProperties": {
 					"schema": "SIM_103",
-					"table": "SIM_MOLINA_ACTIVE_POLICY_DETAILS"
+					"table": "SIM_FHCP_COMMISSION_DETAILS"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_ASSOCIATES_WEEKLY_DETAILS_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "SqlServere2eis_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CATEGORY",
-						"type": "varchar"
-					},
-					{
-						"name": "STATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EXCHANGE_SUBSCRIBER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "ELIGIBILITY_BEGIN_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "ELIGIBILITY_END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_THROUGH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKERNAME_EVOLVE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_MIDDLE_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_LAST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "EMAIL",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_PHONE_NUMBER",
-						"type": "varchar"
-					},
-					{
-						"name": "METAL_TIER",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_RESPONSIBILITY",
-						"type": "varchar"
-					},
-					{
-						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "smallint",
-						"precision": 5
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "SIM_103",
-					"table": "SIM_MOLINA_ASSOCIATES_WEEKLY_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_ASSOCIATES_WEEKLY_FEED_PRD')]",
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_Commission_Feed_PRD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1470,8 +147,8 @@
 				"typeProperties": {
 					"location": {
 						"type": "SftpLocation",
-						"fileName": "SIM_MOLINA_ASSOCIATES_WEEKLY_FEED_PRD.txt",
-						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM"
+						"fileName": "SIM_FHCP_Commission_Feed_PRD.txt",
+						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM_2024_COMMISSION"
 					},
 					"columnDelimiter": "\t",
 					"escapeChar": "\\",
@@ -1480,7 +157,7 @@
 				},
 				"schema": [
 					{
-						"name": "CATEGORY\tSTATE\tEXCHANGE_SUBSCRIBER_ID\tELIGIBILITY_BEGIN_DATE\tELIGIBILITY_END_DATE\tPAID_THROUGH_DATE\tBROKER_NPN\tBROKERNAME_EVOLVE\tAGENCY_NPN\tAGENCY_NAME\tMEMBER_FIRST_NAME\tMEMBER_MIDDLE_NAME\tMEMBER_LAST_NAME\tEMAIL\tMEMBER_PHONE_NUMBER\tMETAL_TIER\tMEMBER_RESPONSIBILITY",
+						"name": "GROUP_NUMBER\tPLAN_CODE\tPLAN TYPE_DESCRIPTION\tBEGIN_COMMISSION_DATE\tEND_COMMISSION_DATE\tAGENT_FIRST_NAME\tAGENT_LAST_NAME\tMEMBER_NUMBER\tMEMBER_FIRST_NAME\tMEMBER_LAST_NAME\tELIGIBILITY_BEGIN_DATE\tELIGIBILITY_END_DATE\tCOMMISSION_PAID\tCOMMISSION_ADJUSTMENT\tADJ_REASON \t EFFECTIVE_DATE\tMEMBER_DOB\tMEMBER_AGE\tNEW_RENEWAL\tFILE_RECORD_BIRTH_DATE",
 						"type": "String"
 					}
 				]
@@ -1488,7 +165,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_DELINQUENT_WEEKLY_DETAILS_APP_PROD')]",
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS_APP_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1505,76 +182,100 @@
 						"precision": 19
 					},
 					{
-						"name": "CATEGORY",
-						"type": "varchar"
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "nvarchar"
 					},
 					{
-						"name": "STATE",
-						"type": "varchar"
+						"name": "LAST_NAME",
+						"type": "nvarchar"
 					},
 					{
-						"name": "EXCHANGE_SUBSCRIBER_ID",
-						"type": "varchar"
+						"name": "FIRST_NAME",
+						"type": "nvarchar"
 					},
 					{
-						"name": "ELIGIBILITY_BEGIN_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "ELIGIBILITY_END_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_THROUGH_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "BROKER_NAME_EVOLVE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_MIDDLE_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_LAST_NAME",
-						"type": "varchar"
+						"name": "PHONE",
+						"type": "nvarchar"
 					},
 					{
 						"name": "EMAIL",
-						"type": "varchar"
+						"type": "nvarchar"
 					},
 					{
-						"name": "MEMBER_PHONE_NUMBER",
-						"type": "varchar"
+						"name": "BROKER_LAST_NAME",
+						"type": "nvarchar"
 					},
 					{
-						"name": "METAL_TIER",
-						"type": "varchar"
+						"name": "BROKER_FIRST_NAME",
+						"type": "nvarchar"
 					},
 					{
-						"name": "MEMBER_RESPONSIBILITY",
-						"type": "varchar"
+						"name": "AGENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AMOUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APTC_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BILL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAID_THROUGH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_START",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_CHECK",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_END",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_POLICY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAYMENT_PENDING",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RENEWAL_STATUS",
+						"type": "nvarchar"
 					},
 					{
 						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "varchar"
+						"type": "nvarchar"
 					},
 					{
 						"name": "AGENCY_ID",
@@ -1595,17 +296,166 @@
 					{
 						"name": "RECORD_FLAG_STATUS",
 						"type": "char"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "varchar"
 					}
 				],
 				"typeProperties": {
 					"schema": "SIM_103",
-					"table": "SIM_MOLINA_DELINQUENT_WEEKLY_DETAILS"
+					"table": "SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SIM_MOLINA_DELINQUENT_WEEKLY_DETAILS_HISTORY_PROD')]",
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS_HISTORY_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AMOUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APTC_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BILL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAID_THROUGH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_START",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_CHECK",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_END",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_POLICY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAYMENT_PENDING",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RENEWAL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS_HISTORY_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1622,55 +472,794 @@
 						"precision": 19
 					},
 					{
-						"name": "CATEGORY",
-						"type": "varchar"
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "nvarchar"
 					},
 					{
-						"name": "STATE",
-						"type": "varchar"
+						"name": "LAST_NAME",
+						"type": "nvarchar"
 					},
 					{
-						"name": "EXCHANGE_SUBSCRIBER_ID",
-						"type": "varchar"
+						"name": "FIRST_NAME",
+						"type": "nvarchar"
 					},
 					{
-						"name": "ELIGIBILITY_BEGIN_DATE",
-						"type": "varchar"
+						"name": "PHONE",
+						"type": "nvarchar"
 					},
 					{
-						"name": "ELIGIBILITY_END_DATE",
-						"type": "varchar"
+						"name": "EMAIL",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AMOUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APTC_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BILL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "nvarchar"
 					},
 					{
 						"name": "PAID_THROUGH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_START",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_CHECK",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_END",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_POLICY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAYMENT_PENDING",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RENEWAL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SqlServere2eis_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AMOUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APTC_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BILL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAID_THROUGH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_START",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_CHECK",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_END",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_POLICY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAYMENT_PENDING",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RENEWAL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS_UAT')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eiS_UAT",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AMOUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APTC_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BILL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAID_THROUGH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_START",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_CHECK",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_END",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_POLICY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAYMENT_PENDING",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RENEWAL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_DELINQUENCY_WEEKLY_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENCY_WEEKLY_FEED_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "Sftp1_connections_ALL_FEED",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "SftpLocation",
+						"fileName": "SIM_FHCP_DELINQUENCY_WEEKLY_FEED_PRD.txt",
+						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM"
+					},
+					"columnDelimiter": "\t",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "ISSUER_SUBSCRIBER_ID\tLAST_NAME\tFIRST_NAME\tPHONE\tEMAIL\tBROKER_LAST_NAME\tBROKER_FIRST_NAME\tAGENCY\tAMOUNT\tRECORD_TYPE\tSTATUS\tAPTC_STATUS\tBILL_STATUS\tTERM_DATE\tPAID_THROUGH_DATE\tGRACE_PERIOD_START\tGRACE_PERIOD_CHECK\tGRACE_PERIOD_END\tGRACE_POLICY\tPAYMENT_PENDING\tAPPLICATION_TYPE\tEFFECTIVE_DATE\tRENEWAL_STATUS\tFILE_RECORD_BIRTH_DATE",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENT_WEEKLY_DETAILS_HISTORY_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SqlServere2eis_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ACCOUNT_NUMBER",
+						"type": "nvarchar"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AMOUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APTC_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BILL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAID_THROUGH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_START",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_CHECK",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_END",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RENEWAL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_DELINQUENT_WEEKLY_DETAILS_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENT_WEEKLY_DETAILS_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SqlServere2eis_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ACCOUNT_NUMBER",
+						"type": "nvarchar"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_LAST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BROKER_FIRST_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AMOUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APTC_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "BILL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAID_THROUGH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_START",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_CHECK",
+						"type": "nvarchar"
+					},
+					{
+						"name": "GRACE_PERIOD_END",
+						"type": "nvarchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RENEWAL_STATUS",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_DELINQUENT_WEEKLY_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_DELINQUENT_WEEKLY_FEED_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "Sftp1_connections_ALL_FEED",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "SftpLocation",
+						"fileName": "SIM_FHCP_DELINQUENT_WEEKLY_FEED_PRD.txt",
+						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM"
+					},
+					"columnDelimiter": "\t",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "ACCOUNT_NUMBER\tSUBSCRIBER_ID\tISSUER_SUBSCRIBER_ID\tLAST_NAME\tFIRST_NAME\tPHONE\tEMAIL\tBROKER_LAST_NAME\tBROKER_FIRST_NAME\tAGENCY\tAMOUNT\tRECORD_TYPE\tSTATUS\tAPTC_STATUS\tBILL_STATUS\tTERM_DATE\tPAID_THROUGH_DATE\tGRACE_PERIOD_START\tGRACE_PERIOD_CHECK\tGRACE_PERIOD_END\tAPPLICATION_TYPE\tEFFECTIVE_DATE\tRENEWAL_STATUS\tFILE_RECORD_BIRTH_DATE",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_NEW_WEEKLY_DETAILS_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
 						"type": "varchar"
 					},
 					{
-						"name": "BROKER_NPN",
+						"name": "ACCOUNT_NUMBER",
 						"type": "varchar"
 					},
 					{
-						"name": "BROKER_NAME_EVOLVE",
+						"name": "LAST_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "AGENCY_NPN",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_FIRST_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_MIDDLE_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_LAST_NAME",
+						"name": "FIRST_NAME",
 						"type": "varchar"
 					},
 					{
@@ -1678,15 +1267,139 @@
 						"type": "varchar"
 					},
 					{
-						"name": "MEMBER_PHONE_NUMBER",
+						"name": "PHONE",
 						"type": "varchar"
 					},
 					{
-						"name": "METAL_TIER",
+						"name": "POLICY_TYPE",
 						"type": "varchar"
 					},
 					{
-						"name": "MEMBER_RESPONSIBILITY",
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_FREQUENCY",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
 						"type": "varchar"
 					},
 					{
@@ -1716,39 +1429,1488 @@
 				],
 				"typeProperties": {
 					"schema": "SIM_103",
-					"table": "SIM_MOLINA_DELINQUENT_WEEKLY_DETAILS_HISTORY"
+					"table": "SIM_FHCP_NEW_WEEKLY_DETAILS"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SIM_Molina_Weekly_Feed_PRD')]",
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_NEW_WEEKLY_DETAILS_DEV')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
+					"referenceName": "E2EIS_DEV",
 					"type": "LinkedServiceReference"
 				},
 				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "SIM_Molina_Weekly_Feed_PRD.txt",
-						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
+				"type": "SqlServerTable",
 				"schema": [
 					{
-						"name": "BROKER_NPN\tBROKER_FIRST_NAME\tBROKER_LAST_NAME\tMEMBER_FIRST_NAME\tMEMBER_LAST_NAME\tADDRESS1\tADDRESS2\tCITY\tSTATE\tZIP\tSTATE2\tDOB\tGENDER\tAPPLICATION_DATE\tEFFECTIVE_DATE\tPRODUCT\tEND_DATE\tSTATUS\tMEMBER_PREMIUM\tTOTAL_PREMIUM\tPAID_THROUGH_DATE\tNET_DUE_AMOUNT\tSCHEDULED_TERM_DATE\tHIX_ID\tSUBSCRIBER_ID\tMEMBER_COUNT\tMEMBER_BUSSINESS_PHONE\tORIGINAL_EFFECTIVE_DATE\tBROKER_START_DATE\tBROKER_END_DATE",
-						"type": "String"
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ACCOUNT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_FREQUENCY",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "varchar"
 					}
-				]
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_NEW_WEEKLY_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_NEW_WEEKLY_DETAILS_HISTORY_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ACCOUNT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_FREQUENCY",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_NEW_WEEKLY_DETAILS_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_NEW_WEEKLY_DETAILS_HISTORY_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "E2EIS_PROD_HISTORY",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_SUBSCRIBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ACCOUNT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "OLD_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_POLICY_EFFECTIVE_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "NEW_RESPONSIBLE_AMOUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_FREQUENCY",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "SUBSCRIBER_ID",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_NEW_WEEKLY_DETAILS_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_WEEKLY_DETAILS_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "DATE_OF_BIRTH",
+						"type": "date"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "SPOKEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITTEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "date"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_WEEKLY_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_WEEKLY_DETAILS_DEV')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "E2EIS_DEV",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "DATE_OF_BIRTH",
+						"type": "date"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "SPOKEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITTEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "date"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_WEEKLY_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_WEEKLY_DETAILS_HISTORY_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "MRN",
+						"type": "varchar"
+					},
+					{
+						"name": "SUBSCRIBER_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "RELATION",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "ADDRESS1",
+						"type": "varchar"
+					},
+					{
+						"name": "ADDRESS2",
+						"type": "varchar"
+					},
+					{
+						"name": "ADDRESS3",
+						"type": "varchar"
+					},
+					{
+						"name": "CITY",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "COVERED_LIVES",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GA",
+						"type": "varchar"
+					},
+					{
+						"name": "VENDOR_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "IRS_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_NUMBER_ACA_ISSUER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "HIOS_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_CODE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "APTC",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_WEEKLY_DETAILS_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_WEEKLY_DETAILS_HISTORY_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SqlServere2eis_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "MRN",
+						"type": "varchar"
+					},
+					{
+						"name": "SUBSCRIBER_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "RELATION",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BIRTH_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "START_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "END_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "EMAIL_ADDRESS",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "COVERED_LIVES",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "HIOS_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_CODE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "APTC",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ADDRESS_1",
+						"type": "varchar"
+					},
+					{
+						"name": "ADDRESS_2",
+						"type": "varchar"
+					},
+					{
+						"name": "CITY",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_WEEKLY_DETAILS_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_FHCP_WEEKLY_DETAILS_HISTORY_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "E2EIS_PROD_HISTORY",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "ISSUER_MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "DATE_OF_BIRTH",
+						"type": "date"
+					},
+					{
+						"name": "EMAIL",
+						"type": "varchar"
+					},
+					{
+						"name": "PHONE",
+						"type": "varchar"
+					},
+					{
+						"name": "SPOKEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITTEN_LANGUAGE",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "ROLE",
+						"type": "varchar"
+					},
+					{
+						"name": "TOTAL_MEMBERS_ON_POLICY",
+						"type": "varchar"
+					},
+					{
+						"name": "QUOTE_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PERSON_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "EFFECTIVE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "PLAN_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PREMIUM",
+						"type": "varchar"
+					},
+					{
+						"name": "COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BROKER_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "GENERAL_AGENCY_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "BILLING_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "RECURRING_PAYMENT_START_DATE",
+						"type": "date"
+					},
+					{
+						"name": "APPLICATION_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_FHCP_WEEKLY_DETAILS_HISTORY"
+				}
 			},
 			"dependsOn": []
 		}

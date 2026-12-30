@@ -13,7 +13,7 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS_TEMP_APP_PROD')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_AGENT_OF_RECORD_CHANGE_STG_FB_APP_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -25,301 +25,72 @@
 				"type": "SqlServerTable",
 				"schema": [
 					{
-						"name": "SUBSCRIBER_NAME",
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "CARRIER",
 						"type": "varchar"
 					},
 					{
-						"name": "ALTERNATE_ID",
+						"name": "CONTRACT",
 						"type": "varchar"
 					},
 					{
-						"name": "CONTRACT_TYPE",
+						"name": "CARRIER_AOR",
 						"type": "varchar"
 					},
 					{
-						"name": "EFF_DATE",
-						"type": "date"
-					},
-					{
-						"name": "TC",
+						"name": "CARRIER_AGENT_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "DUE_DATE",
-						"type": "date"
-					},
-					{
-						"name": "INITIAL_PREMIUM",
+						"name": "PAY_TO",
 						"type": "varchar"
 					},
 					{
-						"name": "PERCAP_PERCENT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "ADJ_REA",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENT",
+						"name": "AGENT_NUMBER",
 						"type": "varchar"
 					},
 					{
 						"name": "COMPENSATION_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
 						"type": "date"
 					},
 					{
-						"name": "TRANSACTION_ID",
-						"type": "bigint",
-						"precision": 19
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
 					},
 					{
-						"name": "Contract_Rank",
-						"type": "bigint",
-						"precision": 19
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
 					},
 					{
-						"name": "PRODUCER_NAME",
-						"type": "varchar"
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
 					},
 					{
-						"name": "CARRIER_PRODUCER_CODE",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_PRODUCER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_TYPE",
+						"name": "EFFECTIVE_DATE",
 						"type": "varchar"
 					}
 				],
 				"typeProperties": {
 					"schema": "MIA_104",
-					"table": "MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS_TEMP"
+					"table": "MIA_AGENT_OF_RECORD_CHANGE_STG_FB"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS_TEMP_CDR_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "SUBSCRIBER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "ALTERNATE_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFF_DATE",
-						"type": "date"
-					},
-					{
-						"name": "TC",
-						"type": "varchar"
-					},
-					{
-						"name": "DUE_DATE",
-						"type": "date"
-					},
-					{
-						"name": "INITIAL_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PERCAP_PERCENT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "ADJ_REA",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "TRANSACTION_ID",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "Contract_Rank",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "PRODUCER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_PRODUCER_CODE",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_PRODUCER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_TYPE",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "AQI_104",
-					"table": "MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS_TEMP"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS_TEMP_UAT')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "SUBSCRIBER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "ALTERNATE_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFF_DATE",
-						"type": "date"
-					},
-					{
-						"name": "TC",
-						"type": "varchar"
-					},
-					{
-						"name": "DUE_DATE",
-						"type": "date"
-					},
-					{
-						"name": "INITIAL_PREMIUM",
-						"type": "varchar"
-					},
-					{
-						"name": "PERCAP_PERCENT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "ADJ_REA",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "TRANSACTION_ID",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "Contract_Rank",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "PRODUCER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_PRODUCER_CODE",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_PRODUCER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_TYPE",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS_TEMP"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS_UAT')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_AGENT_OF_RECORD_CHANGE_STG_FB_CDR_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -336,15 +107,274 @@
 						"precision": 19
 					},
 					{
+						"name": "CARRIER",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AOR",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PAY_TO",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "COMPENSATION_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "AQI_104",
+					"table": "MIA_AGENT_OF_RECORD_CHANGE_STG_FB"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_AGENT_OF_RECORD_CHANGE_STG_FB_HISTORY_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "E2EIS_PROD_HISTORY",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "CARRIER",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AOR",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PAY_TO",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "COMPENSATION_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_AGENT_OF_RECORD_CHANGE_STG_FB_HISTORY"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_AGENT_OF_RECORD_CHANGE_STG_FB_UAT')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eiS_UAT",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "CARRIER",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AOR",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PAY_TO",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "COMPENSATION_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_AGENT_OF_RECORD_CHANGE_STG_FB"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_ALL_SALES_HISTORICAL_DETAILS_BLUECHIP_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "PAY_TO",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CODE",
+						"type": "varchar"
+					},
+					{
+						"name": "PRODUCT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_COUNT",
+						"type": "varchar"
+					},
+					{
 						"name": "SUBSCRIBER_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "ALTERNATE_ID",
+						"name": "CUID",
 						"type": "varchar"
 					},
 					{
-						"name": "CONTRACT_TYPE",
+						"name": "APP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
 						"type": "varchar"
 					},
 					{
@@ -352,36 +382,252 @@
 						"type": "date"
 					},
 					{
-						"name": "TC",
-						"type": "varchar"
-					},
-					{
-						"name": "DUE_DATE",
+						"name": "CANCEL_DATE",
 						"type": "date"
 					},
 					{
-						"name": "INITIAL_PREMIUM",
+						"name": "ANN_PREM",
 						"type": "varchar"
 					},
 					{
-						"name": "PERCAP_PERCENT",
+						"name": "TRNX_TYPE",
 						"type": "varchar"
 					},
 					{
-						"name": "COMMISSION_AMOUNT",
+						"name": "AGENCY_FLAT_RATE",
 						"type": "varchar"
 					},
 					{
-						"name": "ADJ_REA",
+						"name": "AGENCY_COMMISSION",
 						"type": "varchar"
 					},
 					{
-						"name": "SELLING_AGENT",
+						"name": "AGENT_CONTRACT_RATE",
 						"type": "varchar"
 					},
 					{
-						"name": "COMPENSATION_DATE",
+						"name": "AGENT_CALC_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STMT_TOTAL",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LIAB",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_OVERRIDE_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "MEDICARE_ADJ",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER",
+						"type": "varchar"
+					},
+					{
+						"name": "COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AMF_COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "IS_QUALIFIED",
+						"type": "varchar"
+					},
+					{
+						"name": "PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "ORIGINAL_EFFECTIVE_DATE",
 						"type": "date"
+					},
+					{
+						"name": "BENEFIT_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "TRX_ORIGINATION",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCLUDE_FROM_STATEMENT",
+						"type": "varchar"
+					},
+					{
+						"name": "PROD_TIER",
+						"type": "varchar"
+					},
+					{
+						"name": "REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CREDIT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITING_AGENT_OVR",
+						"type": "varchar"
+					},
+					{
+						"name": "CMS_DATE",
+						"type": "date"
+					},
+					{
+						"name": "CYCLE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "ADV_STMT_PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "REQUIRES_REVIEW",
+						"type": "varchar"
+					},
+					{
+						"name": "ADJUSTMENT_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD_NOTE",
+						"type": "varchar"
+					},
+					{
+						"name": "RELEASE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENT_TITLE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CONTRACT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "SALES_REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AOR",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY_EIN",
+						"type": "varchar"
+					},
+					{
+						"name": "PAYROLL_EMP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICTS_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CTAR_ID",
+						"type": "varchar"
 					},
 					{
 						"name": "AGENCY_ID",
@@ -402,21 +648,1167 @@
 					{
 						"name": "RECORD_FLAG_STATUS",
 						"type": "char"
-					},
-					{
-						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "varchar"
 					}
 				],
 				"typeProperties": {
 					"schema": "MIA_104",
-					"table": "MIA_BCBS_SC_INDIVIDUAL_COMMISSION_DETAILS"
+					"table": "MIA_ALL_SALES_HISTORICAL_DETAILS_BLUECHIP"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_INDIVITUAL_COMMISSION_DETAILS_PRD')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_ALL_SALES_HISTORICAL_DETAILS_BLUECHIP_UAT')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eiS_UAT",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "PAY_TO",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CODE",
+						"type": "varchar"
+					},
+					{
+						"name": "PRODUCT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_COUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "SUBSCRIBER_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "CUID",
+						"type": "varchar"
+					},
+					{
+						"name": "APP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
+						"type": "varchar"
+					},
+					{
+						"name": "EFF_DATE",
+						"type": "date"
+					},
+					{
+						"name": "CANCEL_DATE",
+						"type": "date"
+					},
+					{
+						"name": "ANN_PREM",
+						"type": "varchar"
+					},
+					{
+						"name": "TRNX_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_FLAT_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CONTRACT_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CALC_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STMT_TOTAL",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LIAB",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_OVERRIDE_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "MEDICARE_ADJ",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER",
+						"type": "varchar"
+					},
+					{
+						"name": "COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AMF_COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "IS_QUALIFIED",
+						"type": "varchar"
+					},
+					{
+						"name": "PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "ORIGINAL_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "BENEFIT_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "TRX_ORIGINATION",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCLUDE_FROM_STATEMENT",
+						"type": "varchar"
+					},
+					{
+						"name": "PROD_TIER",
+						"type": "varchar"
+					},
+					{
+						"name": "REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CREDIT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITING_AGENT_OVR",
+						"type": "varchar"
+					},
+					{
+						"name": "CMS_DATE",
+						"type": "date"
+					},
+					{
+						"name": "CYCLE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "ADV_STMT_PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "REQUIRES_REVIEW",
+						"type": "varchar"
+					},
+					{
+						"name": "ADJUSTMENT_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD_NOTE",
+						"type": "varchar"
+					},
+					{
+						"name": "RELEASE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENT_TITLE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CONTRACT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "SALES_REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AOR",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY_EIN",
+						"type": "varchar"
+					},
+					{
+						"name": "PAYROLL_EMP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICTS_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CTAR_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_ALL_SALES_HISTORICAL_DETAILS_BLUECHIP"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_ALL_SALES_HISTORICAL_DETAILS_FB_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "PAY_TO",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CODE",
+						"type": "varchar"
+					},
+					{
+						"name": "PRODUCT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_COUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "SUBSCRIBER_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "CUID",
+						"type": "varchar"
+					},
+					{
+						"name": "APP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
+						"type": "varchar"
+					},
+					{
+						"name": "EFF_DATE",
+						"type": "date"
+					},
+					{
+						"name": "CANCEL_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ANN_PREM",
+						"type": "varchar"
+					},
+					{
+						"name": "TRNX_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_FLAT_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CONTRACT_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CALC_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STMT_TOTAL",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LIAB",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_OVERRIDE_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "MEDICARE_ADJ",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER",
+						"type": "varchar"
+					},
+					{
+						"name": "COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AMF_COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "IS_QUALIFIED",
+						"type": "varchar"
+					},
+					{
+						"name": "PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "ORIGINAL_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "BENEFIT_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "TRX_ORIGINATION",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCLUDE_FROM_STATEMENT",
+						"type": "varchar"
+					},
+					{
+						"name": "PROD_TIER",
+						"type": "varchar"
+					},
+					{
+						"name": "REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CREDIT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITING_AGENT_OVR",
+						"type": "varchar"
+					},
+					{
+						"name": "CMS_DATE",
+						"type": "date"
+					},
+					{
+						"name": "CYCLE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "ADV_STMT_PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "REQUIRES_REVIEW",
+						"type": "varchar"
+					},
+					{
+						"name": "ADJUSTMENT_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD_NOTE",
+						"type": "varchar"
+					},
+					{
+						"name": "RELEASE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENT_TITLE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CONTRACT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "SALES_REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AOR",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY_EIN",
+						"type": "varchar"
+					},
+					{
+						"name": "PAYROLL_EMP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICTS_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CTAR_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_ALL_SALES_HISTORICAL_DETAILS_FB"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_ALL_SALES_HISTORICAL_DETAILS_FB_UAT')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eiS_UAT",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "PAY_TO",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CODE",
+						"type": "varchar"
+					},
+					{
+						"name": "PRODUCT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "MEMBER_COUNT",
+						"type": "varchar"
+					},
+					{
+						"name": "SUBSCRIBER_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "CUID",
+						"type": "varchar"
+					},
+					{
+						"name": "APP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
+						"type": "varchar"
+					},
+					{
+						"name": "EFF_DATE",
+						"type": "date"
+					},
+					{
+						"name": "CANCEL_DATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ANN_PREM",
+						"type": "varchar"
+					},
+					{
+						"name": "TRNX_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_FLAT_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CONTRACT_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CALC_RATE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STMT_TOTAL",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_LIAB",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE_COMMISSION",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "CURRENT_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_OVERRIDE_YR_RSRV_HELD",
+						"type": "varchar"
+					},
+					{
+						"name": "BEFORE_PRIOR_YR_OVERRIDE_RSRV_PAYOUT",
+						"type": "varchar"
+					},
+					{
+						"name": "MEDICARE_ADJ",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER",
+						"type": "varchar"
+					},
+					{
+						"name": "COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AMF_COMP_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "IS_QUALIFIED",
+						"type": "varchar"
+					},
+					{
+						"name": "PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "ORIGINAL_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "BENEFIT_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "TRX_ORIGINATION",
+						"type": "varchar"
+					},
+					{
+						"name": "EXCLUDE_FROM_STATEMENT",
+						"type": "varchar"
+					},
+					{
+						"name": "PROD_TIER",
+						"type": "varchar"
+					},
+					{
+						"name": "REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ADMN_FEE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_CREDIT",
+						"type": "varchar"
+					},
+					{
+						"name": "OVERRIDE",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITING_AGENT_OVR",
+						"type": "varchar"
+					},
+					{
+						"name": "CMS_DATE",
+						"type": "date"
+					},
+					{
+						"name": "CYCLE_YEAR",
+						"type": "varchar"
+					},
+					{
+						"name": "ADV_STMT_PERIOD",
+						"type": "varchar"
+					},
+					{
+						"name": "REQUIRES_REVIEW",
+						"type": "varchar"
+					},
+					{
+						"name": "ADJUSTMENT_DESCRIPTION",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD",
+						"type": "varchar"
+					},
+					{
+						"name": "HOLD_NOTE",
+						"type": "varchar"
+					},
+					{
+						"name": "RELEASE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENT_TITLE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_CONTRACT_TYPE",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "SALES_REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AOR",
+						"type": "varchar"
+					},
+					{
+						"name": "CARRIER_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENT_COMPANY_EIN",
+						"type": "varchar"
+					},
+					{
+						"name": "PAYROLL_EMP_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICTS_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "ICT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CT_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "POLICY_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "CTAR_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_ALL_SALES_HISTORICAL_DETAILS_FB"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_AOR_CHANGES_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eis_APP_PROD",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "Contract_No",
+						"type": "varchar"
+					},
+					{
+						"name": "Move_To",
+						"type": "varchar"
+					},
+					{
+						"name": "Agent_Number",
+						"type": "varchar"
+					},
+					{
+						"name": "Adjustment_Date",
+						"type": "date"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_AOR_CHANGES"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_AOR_CHANGES_CDR_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eiS_UAT",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "Contract_No",
+						"type": "varchar"
+					},
+					{
+						"name": "Move_To",
+						"type": "varchar"
+					},
+					{
+						"name": "Agent_Number",
+						"type": "varchar"
+					},
+					{
+						"name": "Adjustment_Date",
+						"type": "date"
+					}
+				],
+				"typeProperties": {
+					"schema": "AQI_104",
+					"table": "MIA_AOR_CHANGES"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_AOR_CHANGES_UAT')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eiS_UAT",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "Contract_No",
+						"type": "varchar"
+					},
+					{
+						"name": "Move_To",
+						"type": "varchar"
+					},
+					{
+						"name": "Agent_Number",
+						"type": "varchar"
+					},
+					{
+						"name": "Adjustment_Date",
+						"type": "date"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_AOR_CHANGES"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_All_Sales_Report_FB')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "Sftp1_connections_ALL_FEED",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "SftpLocation",
+						"fileName": "Blue Chip Insurance All Sales Mar 2025KI.txt",
+						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/MIA"
+					},
+					"columnDelimiter": "\t",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "PAY_TO\tAGENT_NUMBER\tAGENCY_CODE\tPRODUCT_TYPE\tPLAN_DESCRIPTION\tMEMBER_COUNT\tSUBSCRIBER_NAME\tCUID\tAPP_ID\tCONTRACT\tEFF_DATE\tCANCEL_DATE\tANN_PREM\tTRNX_TYPE\tAGENCY_FLAT_RATE\tAGENCY_COMMISSION\tAGENT_CONTRACT_RATE\tAGENT_CALC_RATE\tAGENT_STMT_TOTAL\tAGENT_COMMISSION\tCURRENT_YR_RSRV_HELD\tCURRENT_YR_RSRV_PAYOUT\tPRIOR_YR_RSRV_HELD\tPRIOR_YR_RSRV_PAYOUT\tAGENT_LIAB\tBEFORE_PRIOR_YR_RSRV_HELD\tBEFORE_PRIOR_YR_RSRV_PAYOUT\tOVERRIDE_COMMISSION\tCURRENT_YR_OVERRIDE_RSRV_HELD\tCURRENT_YR_OVERRIDE_RSRV_PAYOUT\tPRIOR_YR_OVERRIDE_RSRV_HELD\tPRIOR_YR_OVERRIDE_RSRV_PAYOUT\tBEFORE_PRIOR_OVERRIDE_YR_RSRV_HELD\tBEFORE_PRIOR_YR_OVERRIDE_RSRV_PAYOUT\tMEDICARE_ADJ\tCARRIER\tCOMP_TYPE\tAMF_COMP_TYPE\tIS_QUALIFIED\tPERIOD\tORIGINAL_EFFECTIVE_DATE\tBENEFIT_EFFECTIVE_DATE\tTRX_ORIGINATION\tEXCLUDE_FROM_STATEMENT\tPROD_TIER\tREGION\tAGENT_ADMN_FEE\tAGENCY_ADMN_FEE\tAGENCY_CREDIT\tOVERRIDE\tWRITING_AGENT_OVR\tCMS_DATE\tCYCLE_YEAR\tADV_STMT_PERIOD\tREQUIRES_REVIEW\tADJUSTMENT_DESCRIPTION\tHOLD\tHOLD_NOTE\tRELEASE_DATE\tAGENT_TITLE\tAGENT_CONTRACT_TYPE\tAGENT_STATUS\tSALES_REGION\tCARRIER_AOR\tCARRIER_AGENT_NAME\tAGENT_COMPANY\tAGENT_COMPANY_EIN\tPAYROLL_EMP_ID\tICTS_ID\tICT_ID\tCT_ID\tPOLICY_ID\tCTAR_ID",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_GROUP_DETAILS_HISTORY_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -433,52 +1825,68 @@
 						"precision": 19
 					},
 					{
-						"name": "SUBSCRIBER_NAME",
+						"name": "PRODUCER_ID",
 						"type": "varchar"
 					},
 					{
-						"name": "ALTERNATE_ID",
+						"name": "PRODUCER_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "CONTRACT_TYPE",
+						"name": "CUSTOMER_NUMBER",
 						"type": "varchar"
 					},
 					{
-						"name": "EFF_DATE",
+						"name": "ORIGINAL_SUBSCRIBER_COUNT",
 						"type": "varchar"
 					},
 					{
-						"name": "TC",
+						"name": "CUSTOMER_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "DUE_DATE",
+						"name": "RENEWAL_DATE",
+						"type": "date"
+					},
+					{
+						"name": "PRODUCT_NAME",
 						"type": "varchar"
 					},
 					{
-						"name": "INITIAL_PREMIUM",
+						"name": "PREMIUM_PERIOD",
+						"type": "date"
+					},
+					{
+						"name": "PRODUCT",
 						"type": "varchar"
 					},
 					{
-						"name": "PERCAP_PERCENT",
+						"name": "COVERAGE_EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "BILL_AMOUNT",
 						"type": "varchar"
 					},
 					{
-						"name": "COMMISSION_AMOUNT",
+						"name": "BILLED_SUBSCRIBER",
 						"type": "varchar"
 					},
 					{
-						"name": "ADJ_REA",
+						"name": "PERCENTAGE_PCPM_RATE",
 						"type": "varchar"
 					},
 					{
-						"name": "SELLING_AGENT",
+						"name": "COMMISSION",
 						"type": "varchar"
+					},
+					{
+						"name": "COMISSION_DATE",
+						"type": "date"
 					},
 					{
 						"name": "AGENCY_ID",
-						"type": "nvarchar"
+						"type": "varchar"
 					},
 					{
 						"name": "RECORD_LOAD_DATE",
@@ -498,811 +1906,18 @@
 					},
 					{
 						"name": "FILE_RECORD_BIRTH_DATE",
-						"type": "varchar"
+						"type": "date"
 					}
 				],
 				"typeProperties": {
 					"schema": "MIA_104",
-					"table": "MIA_BCBS_SC_INDIVITUAL_COMMISSION_DETAILS"
+					"table": "MIA_BCBS_NC_GROUP_DETAILS_HISTORY"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "AGENCY",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_TO",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_UNIT",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_LINE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMM_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "ALT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_YEAR",
-						"type": "varchar"
-					},
-					{
-						"name": "NEW_RENEWAL",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS_CDR')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "AGENCY",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_TO",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_UNIT",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_LINE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMM_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "ALT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_YEAR",
-						"type": "varchar"
-					},
-					{
-						"name": "NEW_RENEWAL",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "AQI_104",
-					"table": "MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS_HISTORY_PROD_HIST')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "E2EIS_PROD_HISTORY",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "AGENCY",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_TO",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_UNIT",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_LINE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMM_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "ALT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_YEAR",
-						"type": "varchar"
-					},
-					{
-						"name": "NEW_RENEWAL",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS_HISTORY"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS_UAT')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "AGENCY",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_TO",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SELLING_AGENCY_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "EFFECTIVE_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_UNIT",
-						"type": "varchar"
-					},
-					{
-						"name": "BUSINESS_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT_LINE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "GROUP_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PAID_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "COMM_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "ALT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "MEMBER_COUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "CYCLE_YEAR",
-						"type": "varchar"
-					},
-					{
-						"name": "NEW_RENEWAL",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BCBS_SC_NEW_INDIVIDUAL_COMMISSION_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_ALL_SALES_DETAILS_RAW_STG_UAT')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CARRIER",
-						"type": "varchar"
-					},
-					{
-						"name": "INDIVIDUAL_GROUP",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCER_CODE",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "FB_COMPTYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_COMPTYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "CUSTOMER_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "CUSTOMER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "PRODUCT",
-						"type": "varchar"
-					},
-					{
-						"name": "COVERAGE_EFF_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "COVERAGE_TO",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM_PERIOD",
-						"type": "varchar"
-					},
-					{
-						"name": "ORIGINAL_EFF_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "BILLED_MEMBERS_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "PREMIUM_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "TERM",
-						"type": "varchar"
-					},
-					{
-						"name": "PERCENTAGE",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_YEAR",
-						"type": "varchar"
-					},
-					{
-						"name": "EMPLOYEE_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "EMPLOYEE_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "FULL_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYROLL_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYEE_EMPLOYEE_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYEE_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "MAIN_UPLINE_EMPLOYEE_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "MAIN_UPLINE_FULL_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "SECONDARY_UPLINE_EMPLOYEE_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "SECONDARY_UPLINE_FULL_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PRIMARY_ROLE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSION_EARNED",
-						"type": "varchar"
-					},
-					{
-						"name": "PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_COMMISSION",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMISSIONTYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "TRANSACTION_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "PATICIPANT_RELATION",
-						"type": "varchar"
-					},
-					{
-						"name": "SECTION_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PERIOD_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "COMMENTS",
-						"type": "varchar"
-					},
-					{
-						"name": "ADJ_COMMENTS",
-						"type": "varchar"
-					},
-					{
-						"name": "ADJ_ACTION",
-						"type": "varchar"
-					},
-					{
-						"name": "E2E_PLAN_DESCRIPTION",
-						"type": "varchar"
-					},
-					{
-						"name": "TRANSACTION_COMMENTS",
-						"type": "varchar"
-					},
-					{
-						"name": "E2ESEQ_NO",
-						"type": "varchar"
-					},
-					{
-						"name": "AOR_CHANGES",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BLUECHIP_ALL_SALES_DETAILS_RAW_STG"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_ALL_SALES_FEED_UAT')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_GROUP_MONTHLY_FEED_PRD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1315,8 +1930,8 @@
 				"typeProperties": {
 					"location": {
 						"type": "SftpLocation",
-						"fileName": "MIA_BLUECHIP_ALL_SALES_FEED_UAT.txt",
-						"folderPath": "/MSL_Cloud_Uat/FromAgency/MIA"
+						"fileName": "MIA_BCBSNC_GROUP_MONTHLY_FEED_PRD.txt",
+						"folderPath": "/MSL_Cloud_Prd/FromAgency/MIA"
 					},
 					"columnDelimiter": "\t",
 					"escapeChar": "\\",
@@ -1325,7 +1940,67 @@
 				},
 				"schema": [
 					{
-						"name": "Carrier\tIndividual_Group\tPRODUCER_CODE\tPRODUCER_NAME\tFB_CompType\tAgency_CompType\tCUSTOMER_NAME\tCUSTOMER_ID\tPRODUCT\tCOVERAGE_EFF_DATE\tCOVERAGE_TO\tPREMIUM_PERIOD\tORIGINAL_EFF_DATE\tBILLED_MEMBERS_AMOUNT\tPREMIUM_AMOUNT\tTERM\tPERCENTAGE\tCOMPENSATION_DATE\tContract_Year\tEmployee_Type\tEmployee_Id\tFull_Name\tPayroll_Id\tPayee_Employee_Id\tPayee_Name\tMain_Upline_Employee_id\tMain_Upline_Full_Name\tSecondary_Upline_Employee_ID\tSecondary_Upline_Full_Name\tPrimary_Role\tAGENCY_COMP_TYPE\tCOMMISSION_EARNED\tPERCENT_OF_FB_PAYMENT\tAgent_Commission\tCommissionType\tTransaction_id\tPaticipant_Relation\tSection_Name\tPeriod_Name\tComments\tADJ_COMMENTS\tADJ_ACTION\tE2E_PLAN_DESCRIPTION\tTransaction_Comments\tE2ESEQ_NO\tAOR_CHANGES",
+						"name": "Comp_Period",
+						"type": "String"
+					},
+					{
+						"name": "Action",
+						"type": "String"
+					},
+					{
+						"name": "Frequency",
+						"type": "String"
+					},
+					{
+						"name": "Contract ID_Or_Group Number",
+						"type": "String"
+					},
+					{
+						"name": "Product_ID",
+						"type": "String"
+					},
+					{
+						"name": "Carrier_Comp_Type",
+						"type": "String"
+					},
+					{
+						"name": "Adjustment_Start_Date",
+						"type": "String"
+					},
+					{
+						"name": "Adjustment_End_Date",
+						"type": "String"
+					},
+					{
+						"name": "Accounting_Start_Date",
+						"type": "String"
+					},
+					{
+						"name": "Accounting_End_Date",
+						"type": "String"
+					},
+					{
+						"name": "CommissionStatement Agent Code",
+						"type": "String"
+					},
+					{
+						"name": "Writing_Agent",
+						"type": "String"
+					},
+					{
+						"name": "Payee_AOR",
+						"type": "String"
+					},
+					{
+						"name": "Payment",
+						"type": "String"
+					},
+					{
+						"name": "Comments",
+						"type": "String"
+					},
+					{
+						"name": "Agency_Name",
 						"type": "String"
 					}
 				]
@@ -1333,225 +2008,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_BUDDYNAME_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eis_APP_PROD",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CONTRACT",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_AOR",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_AGENT_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PAY_TO",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_NUMBER",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BLUECHIP_BUDDY_LOCKLIST_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_BUDDYNAME_CDR_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "Contract",
-						"type": "varchar"
-					},
-					{
-						"name": "Carrier_AOR",
-						"type": "varchar"
-					},
-					{
-						"name": "Carrier_Agent_Name",
-						"type": "varchar"
-					},
-					{
-						"name": "Pay_To",
-						"type": "varchar"
-					},
-					{
-						"name": "Agent_Number",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "AQI_104",
-					"table": "MIA_BLUECHIP_BUDDYNAME"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_BUDDYNAME_UAT')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "Contract",
-						"type": "varchar"
-					},
-					{
-						"name": "Carrier_AOR",
-						"type": "varchar"
-					},
-					{
-						"name": "Carrier_Agent_Name",
-						"type": "varchar"
-					},
-					{
-						"name": "Pay_To",
-						"type": "varchar"
-					},
-					{
-						"name": "Agent_Number",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BLUECHIP_BUDDYNAME"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_BUDDY_LOCKLIST_DETAILS_HISTORY_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "E2EIS_PROD_HISTORY",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CONTRACT",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_AOR",
-						"type": "varchar"
-					},
-					{
-						"name": "CARRIER_AGENT_NAME",
-						"type": "varchar"
-					},
-					{
-						"name": "PAY_TO",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_NUMBER",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					}
-				],
-				"typeProperties": {
-					"schema": "MIA_104",
-					"table": "MIA_BLUECHIP_BUDDY_LOCKLIST_DETAILS_HISTORY"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_BUDDY_NAME_FEED_APP_PROD')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_INDIVIDUAL_COMMISSION_FEED_APP_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1564,7 +2021,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "SftpLocation",
-						"fileName": "MIA_BLUECHIP_BUDDY_NAME_FEED_PRD.txt",
+						"fileName": "MIA_BCBSNC_INDIVIDUAL COMMISSION_FEED_PRD.txt",
 						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/MIA"
 					},
 					"columnDelimiter": "\t",
@@ -1574,7 +2031,7 @@
 				},
 				"schema": [
 					{
-						"name": "Contract\tCarrier_AOR\tCarrier_Agent_Name\tPay_To\tAgent_Number",
+						"name": "AGENCY_CODE\tPRODUCER_CODE\tPRODUCER_NAME\tCREDIT_OR_MANUAL\tGROUP_TYPE\tCUSTOMER_NAME\tCUSTOMER_NO\tORIG_SUB_COUNT\tBILLED_AMOUNT\tCOMMISSION_EARNED\tPREMIUM_PERIOD\tPRODUCT\tLEGACY_CUSTOMER_NO\tIS_TMO\tRENEWAL_DATE\tCOVERAGE_FROM\tCOVERAGE_TO\tORIGINAL_EFF_DATE\tCOMPENSATION_DATE",
 						"type": "String"
 					}
 				]
@@ -1582,7 +2039,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_MANUAL_ADJUSTMENTS_FEED_UAT')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_INDIVIDUAL_COMMISSION_FEED_UAT')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1595,7 +2052,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "SftpLocation",
-						"fileName": "MIA_BLUECHIP_MANUAL_ADJUSTMENTS_FEED_UAT.txt",
+						"fileName": "MIA_BCBSNC_INDIVIDUAL COMMISSION_FEED_UAT.txt",
 						"folderPath": "/MSL_Cloud_Uat/FromAgency/MIA"
 					},
 					"columnDelimiter": "\t",
@@ -1605,7 +2062,7 @@
 				},
 				"schema": [
 					{
-						"name": "Comp_Period\tAction\tFrequency\tContract ID_Or_Group Number\tProduct_ID\tCarrier_Comp_Type\tAdjustment_Start_Date\tAdjustment_End_Date\tAccounting_Start_Date\tAccounting_End_Date\tCommission_Statement_Agent_Code\tWriting_Agent_Code\tPayee_Agent_Code\t Payment \tComments\tAgency_Name\tCarrier Statement\tAgency Comments",
+						"name": "AGENCY\tPRODUCER\tPRODUCER_NAME\tCREDIT_OR_MANUAL\tGROUP_TYPE\tCUSTOMER_TYPE\tCUSTOMER_NAME\tCUSTOMER_NO\tORIG_SUB_COUNT\tBILLED_AMOUNT\tRENEWAL_DATE\tCOMMISSION_EARNED\tPREMIUM_PERIOD\tORIG_EFF_DATE\tCOVERAGE_FROM\tCOVERAGE_TO\tPRODUCT\tLEGACY_CUSTOMER_NO\tIS_TMO",
 						"type": "String"
 					}
 				]
@@ -1613,7 +2070,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_PAYEE_WEEKLY_FEED_UAT')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_INDIVIDUAL_COMMISSION_MONTHLY_FEED_PRD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1626,8 +2083,8 @@
 				"typeProperties": {
 					"location": {
 						"type": "SftpLocation",
-						"fileName": "MIA_BLUECHIP_PAYEE_WEEKLY_FEED_UAT.txt",
-						"folderPath": "/MSL_Cloud_Uat/FromAgency/MIA"
+						"fileName": "MIA_BCBSNC_INDIVIDUAL COMMISSION_MONTHLY_FEED_PRD.txt",
+						"folderPath": "/MSL_Cloud_Prd/FromAgency/MIA"
 					},
 					"columnDelimiter": "\t",
 					"escapeChar": "\\",
@@ -1636,7 +2093,7 @@
 				},
 				"schema": [
 					{
-						"name": "CONTRACT_YEAR\tEMPLOYEE_TYPE\tEMPLOYEE_ID\tFULL_NAME\tPRIMARY_ROLE\tPRE_ACA_WRITING_AGENT_COMP_TIER\tLTL_WRITING_AGENT_COMP_TIER\tMED_SUP_WRITING_AGENT_COMP_TIER\tDENTAL_NEWSALE_WRITING_AGENT_COMP_TIER\tACA_NEWSALE_WRITING_AGENT_COMP_TIER\tGROUP_WRITING_AGENT_COMP_TIER\tANCILLARY_RENEWAL_WRITING_AGENT_COMP_TIER\tPAYROLL_ID\tPAYEE_EMPLOYEE_ID\tPAYEE_NAME\tMAIN_UPLINE_EMPLOYEE_ID\tMAIN_UPLINE_FULL_NAME\tSECONDARY_UPLINE_EMPLOYEE_ID\tSECONDARY_UPLINE_FULL_NAME\tROLE_START_DATE\tROLE_END_DATE\tROLE_END_REASON\tALL_SALES_PAYEE\tSUBMITTING_AGENT\tSECONDARY_ROLE\tDEPARTMENT_ENTITY_ID\tDEPARTMENT_NAME\tHEALTH_ACA_EMPLOYEE_TIER\tPAYEE_EMAIL_ADDRESS",
+						"name": "IND\tCUSTOMER_NAME\tCUSTOMER\tPRODUCT\tCOVERAGE_FROM\tCOVERAG_TO\tPREMIUM_PERIOD\tORIGINAL_EFFECTIVE_DATE\tBILLED_MEMBERS\tPREMIUM_AMOUNT\tTERM\tCOMMISSION_EARNED_POD\tCOMMISSION_EARNED",
 						"type": "String"
 					}
 				]
@@ -1644,7 +2101,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_RATE_SHEET_APP_PRD')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_MONTHLY_PAYMENT_AS_EARNED_APP_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1661,168 +2118,40 @@
 						"precision": 19
 					},
 					{
-						"name": "YEAR",
-						"type": "varchar"
-					},
-					{
-						"name": "COMPENSATION_DATE",
-						"type": "date"
-					},
-					{
-						"name": "SEGMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENT_CONTRACT_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "PATICIPANT_RELATION",
-						"type": "varchar"
-					},
-					{
-						"name": "PATICIPANT_RELATION_1_PRODUCER",
-						"type": "varchar"
-					},
-					{
-						"name": "PATICIPANT_RELATION_2_REF",
-						"type": "varchar"
-					},
-					{
-						"name": "FB_COMP_STATEMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "FB_PRODUCT_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "FB_COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_COMP_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "CONTRACT_STARTS_WITH",
-						"type": "varchar"
-					},
-					{
-						"name": "E2E_PLAN_DESCRIPTION",
-						"type": "varchar"
+						"name": "CONTRACT",
+						"type": "nvarchar"
 					},
 					{
 						"name": "FREQUENCY",
-						"type": "varchar"
+						"type": "nvarchar"
 					},
 					{
-						"name": "FB_COMMISSION_FLAT_RATE",
-						"type": "varchar"
-					},
-					{
-						"name": "STANDARD_AMOUNT",
-						"type": "varchar"
-					},
-					{
-						"name": "PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "OVERRIDE_1_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "OVERRIDE_2_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "PAYMENT_TYPE",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER1_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER2_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER3_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER4_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER5_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER6_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER7_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER8_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER9_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "TIER10_PERCENT_OF_FB_PAYMENT",
-						"type": "varchar"
-					},
-					{
-						"name": "ORIGINAL_EFFECTIVE_DATE _START_DATE",
+						"name": "EFFECTIVE_DATE",
 						"type": "date"
 					},
 					{
-						"name": "ORIGINAL_EFFECTIVE_DATE_END_DATE",
+						"name": "ACCOUNTING_DATE",
 						"type": "date"
 					},
 					{
-						"name": "ENROLLMENT_YEAR_START",
-						"type": "varchar"
+						"name": "MEMBER_COUNT",
+						"type": "nvarchar"
 					},
 					{
-						"name": "ENROLLMENT_YEAR_END",
-						"type": "varchar"
+						"name": "PAYMENT",
+						"type": "nvarchar"
 					},
 					{
-						"name": "ROLE_AS_EARNED_ELIGBLE_COUNT",
-						"type": "bigint",
-						"precision": 19
+						"name": "AGENT_NAME",
+						"type": "nvarchar"
 					},
 					{
-						"name": "OVERIDE_ROLE_AS_EARNED_1_ELIGBLE_COUNT",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "OVERIDE_ROLE_2_AS_EARNED_ELIGBLE_COUNT",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CARRIER",
-						"type": "varchar"
-					},
-					{
-						"name": "AGENCY_NAME",
-						"type": "varchar"
+						"name": "AGENT_CODE",
+						"type": "nvarchar"
 					},
 					{
 						"name": "AGENCY_ID",
-						"type": "smallint",
-						"precision": 5
+						"type": "nvarchar"
 					},
 					{
 						"name": "RECORD_LOAD_DATE",
@@ -1843,39 +2172,162 @@
 				],
 				"typeProperties": {
 					"schema": "MIA_104",
-					"table": "MIA_BLUECHIP_RATE_SHEET_DETAILS_TEMP"
+					"table": "MIA_BCBSNC_MONTHLY_PAYMENT_AS_EARNED"
 				}
 			},
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_RATE_SHEET_DETAILS')]",
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_MONTHLY_PAYMENT_AS_EARNED_CDR_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
+					"referenceName": "e2eiS_UAT",
 					"type": "LinkedServiceReference"
 				},
 				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "MIA_BLUECHIP_RATE_SHEET_PRD.txt",
-						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/MIA"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
+				"type": "SqlServerTable",
 				"schema": [
 					{
-						"name": "YEAR\tCOMPENSATION_DATE\tSEGMENT\tAGENT_CONTRACT_TYPE\tPATICIPANT_RELATION\tPATICIPANT_RELATION_1_PRODUCER\tPATICIPANT_RELATION_2_REF\tFB_COMP_STATEMENT\tFB_PRODUCT_ID\tFB_COMP_TYPE\tAGENCY_COMP_TYPE\tCONTRACT_STARTS_WITH\tE2E_PLAN_DESCRIPTION\tFREQUENCY\tFB_COMMISSION_FLAT_RATE\tSTANDARD_AMOUNT\tPERCENT_OF_FB_PAYMENT\tOVERRIDE_1_PERCENT_OF_FB_PAYMENT\tOVERRIDE_2_PERCENT_OF_FB_PAYMENT\tPAYMENT_TYPE\tTIER1_PERCENT_OF_FB_PAYMENT\tTIER2_PERCENT_OF_FB_PAYMENT\tTIER3_PERCENT_OF_FB_PAYMENT\tTIER4_PERCENT_OF_FB_PAYMENT\tTIER5_PERCENT_OF_FB_PAYMENT\tTIER6_PERCENT_OF_FB_PAYMENT\tTIER7_PERCENT_OF_FB_PAYMENT\tTIER8_PERCENT_OF_FB_PAYMENT\tTIER9_PERCENT_OF_FB_PAYMENT\tTIER10_PERCENT_OF_FB_PAYMENT\tORIGINAL_EFFECTIVE_DATE_START_DATE\tORIGINAL_EFFECTIVE_DATE_END_DATE\tENROLLMENT_YEAR_START\tENROLLMENT_YEAR_END\tROLE_AS_EARNED_ELIGBLE_COUNT\tOVERIDE_ROLE_AS_EARNED_1_ELIGBLE_COUNT\tOVERIDE_ROLE_2_AS_EARNED_ELIGBLE_COUNT\tCARRIER\tAGENCY_NAME\tAS_EARNED_ANNUAL_QUALIFIED_1\tAS_EARNED_ANNUAL_QUALIFIED_2\tAS_EARNED_ANNUAL_QUALIFIED_3\tCOMMENTS\tDEVELOPMENT_ONLY",
-						"type": "String"
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "CONTRACT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FREQUENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "ACCOUNTING_DATE",
+						"type": "date"
+					},
+					{
+						"name": "MEMBER_COUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAYMENT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENT_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENT_CODE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
 					}
-				]
+				],
+				"typeProperties": {
+					"schema": "AQI_104",
+					"table": "MIA_BCBSNC_MONTHLY_PAYMENT_AS_EARNED"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_BCBSNC_MONTHLY_PAYMENT_AS_EARNED_UAT')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "e2eiS_UAT",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "CONTRACT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "FREQUENCY",
+						"type": "nvarchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "ACCOUNTING_DATE",
+						"type": "date"
+					},
+					{
+						"name": "MEMBER_COUNT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "PAYMENT",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENT_NAME",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENT_CODE",
+						"type": "nvarchar"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "MIA_104",
+					"table": "MIA_BCBSNC_MONTHLY_PAYMENT_AS_EARNED"
+				}
 			},
 			"dependsOn": []
 		}

@@ -23,6 +23,18 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'E2EIS_TEST'"
 		},
+		"I40511_MASTER_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'I40511_MASTER'"
+		},
+		"I40511_MSLADMIN_MASTER_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'I40511_MSLADMIN_MASTER'"
+		},
+		"LS_MASTER_40841_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_MASTER_40841'"
+		},
 		"LS_SFTP_password": {
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_SFTP'"
@@ -58,14 +70,6 @@
 		"e2eiS_UAT_password": {
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'e2eiS_UAT'"
-		},
-		"e2eis_APP_PROD_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'e2eis_APP_PROD'"
-		},
-		"lS_SQL_UAT_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'lS_SQL_UAT'"
 		},
 		"AzureSqlLinkedService_properties_typeProperties_server": {
 			"type": "string",
@@ -115,9 +119,45 @@
 			"type": "string",
 			"defaultValue": "E2EIS_ETL"
 		},
+		"I40511_MASTER_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "dbserver-e2eis-prod.database.windows.net"
+		},
+		"I40511_MASTER_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"I40511_MASTER_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Mslprod"
+		},
+		"I40511_MSLADMIN_MASTER_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "dbserver-e2eis-prod.database.windows.net"
+		},
+		"I40511_MSLADMIN_MASTER_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"I40511_MSLADMIN_MASTER_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "MSLADMIN_APP_PRD"
+		},
 		"LS_COLD_STORAGE_properties_typeProperties_serviceEndpoint": {
 			"type": "string",
 			"defaultValue": "https://coldstoragesgrtsixmonths.blob.core.windows.net/"
+		},
+		"LS_MASTER_40841_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "dbserver-e2eis-prod.database.windows.net"
+		},
+		"LS_MASTER_40841_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"LS_MASTER_40841_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "MSLADMIN_APP_PRD"
 		},
 		"LS_Practice_Sql_properties_typeProperties_server": {
 			"type": "string",
@@ -202,36 +242,25 @@
 		"e2eiS_UAT_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "E2EIS_ETL"
-		},
-		"e2eis_APP_PROD_properties_typeProperties_server": {
-			"type": "string",
-			"defaultValue": "dbserver-e2eis-prod.database.windows.net"
-		},
-		"e2eis_APP_PROD_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "E2EIS_APP_PROD"
-		},
-		"e2eis_APP_PROD_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "Mslprod"
-		},
-		"lS_SQL_UAT_properties_typeProperties_server": {
-			"type": "string",
-			"defaultValue": "dbserver-e2eis-prod.database.windows.net"
-		},
-		"lS_SQL_UAT_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "E2EIS_UAT"
-		},
-		"lS_SQL_UAT_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "E2EIS_ETL"
 		}
 	},
 	"variables": {
 		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
 	},
 	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/PROBE_WRITE_34894')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": [],
+				"lastPublishTime": "2026-12-27T21:55:28Z"
+			},
+			"dependsOn": []
+		},
 		{
 			"name": "[concat(parameters('factoryName'), '/AzureSqlLinkedService')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
@@ -321,6 +350,50 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/I40511_MASTER')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "SqlServer",
+				"typeProperties": {
+					"server": "[parameters('I40511_MASTER_properties_typeProperties_server')]",
+					"database": "[parameters('I40511_MASTER_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('I40511_MASTER_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('I40511_MASTER_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/I40511_MSLADMIN_MASTER')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "SqlServer",
+				"typeProperties": {
+					"server": "[parameters('I40511_MSLADMIN_MASTER_properties_typeProperties_server')]",
+					"database": "[parameters('I40511_MSLADMIN_MASTER_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('I40511_MSLADMIN_MASTER_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('I40511_MSLADMIN_MASTER_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/LS_COLD_STORAGE')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -331,6 +404,28 @@
 				"typeProperties": {
 					"serviceEndpoint": "[parameters('LS_COLD_STORAGE_properties_typeProperties_serviceEndpoint')]",
 					"accountKind": "StorageV2"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_MASTER_40841')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "SqlServer",
+				"typeProperties": {
+					"server": "[parameters('LS_MASTER_40841_properties_typeProperties_server')]",
+					"database": "[parameters('LS_MASTER_40841_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('LS_MASTER_40841_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('LS_MASTER_40841_password')]"
+					}
 				}
 			},
 			"dependsOn": []
@@ -561,459 +656,6 @@
 				}
 			},
 			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/e2eis_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "SqlServer",
-				"typeProperties": {
-					"server": "[parameters('e2eis_APP_PROD_properties_typeProperties_server')]",
-					"database": "[parameters('e2eis_APP_PROD_properties_typeProperties_database')]",
-					"encrypt": "mandatory",
-					"trustServerCertificate": false,
-					"authenticationType": "SQL",
-					"userName": "[parameters('e2eis_APP_PROD_properties_typeProperties_userName')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('e2eis_APP_PROD_password')]"
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/lS_SQL_UAT')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureSqlDatabase",
-				"typeProperties": {
-					"server": "[parameters('lS_SQL_UAT_properties_typeProperties_server')]",
-					"database": "[parameters('lS_SQL_UAT_properties_typeProperties_database')]",
-					"encrypt": "mandatory",
-					"trustServerCertificate": false,
-					"authenticationType": "SQL",
-					"userName": "[parameters('lS_SQL_UAT_properties_typeProperties_userName')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('lS_SQL_UAT_password')]"
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/integrationRuntime1')]",
-			"type": "Microsoft.DataFactory/factories/integrationRuntimes",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"type": "SelfHosted",
-				"typeProperties": {}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/ABI_COMMISSION_CALCULATION_APP_PROD')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "ABI_SP_PAYEE_RATE_DATA_TRANSFERS_STEP1",
-						"description": "STEP 1",
-						"type": "SqlServerStoredProcedure",
-						"state": "Inactive",
-						"onInactiveMarkAs": "Succeeded",
-						"dependsOn": [],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_PAYEE_RATE_DATA_TRANSFERS_STEP1]"
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_CONSOLIDATE_ALL_DATA_LOADS_STEP2",
-						"description": "STEP 2",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_PAYEE_RATE_DATA_TRANSFERS_STEP1",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_CONSOLIDATE_ALL_DATA_LOADS_STEP2]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "@'07'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "@'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Week_Name": {
-									"value": {
-										"value": "@'Week1'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_AGENT_COMMISSION_CALCULATION_STEP3",
-						"description": "STEP 3",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_CONSOLIDATE_ALL_DATA_LOADS_STEP2",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_AGENT_COMMISSION_CALCULATION_STEP3]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "'07'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_AGENT_GROUP_COMMISSION_CALCULATION_STEP4",
-						"description": "STEP 4",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_AGENT_COMMISSION_CALCULATION_STEP3",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_AGENT_GROUP_COMMISSION_CALCULATION_STEP4]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "'07'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_AGENT_OVERRIDE_COMMISSION_CALCULATION_STEP5",
-						"description": "STEP 5",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_AGENT_GROUP_COMMISSION_CALCULATION_STEP4",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_AGENT_OVERRIDE_COMMISSION_CALCULATION_STEP5]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "'07'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_AGENT_MANUAL_ADJUSTMENT_CALCULATION_STEP6",
-						"description": "STEP 6",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_AGENT_OVERRIDE_COMMISSION_CALCULATION_STEP5",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_AGENT_MANUAL_ADJUSTMENT_CALCULATION_STEP6]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "'07'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_COMMISSION_ALL_SALES_REPORT_STEP7",
-						"description": "STEP 7",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_AGENT_MANUAL_ADJUSTMENT_CALCULATION_STEP6",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_COMMISSION_ALL_SALES_REPORT_STEP7]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "'07'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_ALL_COMMISSIONS_SALES_DETAIL_SUMMARY_STEP8",
-						"description": "STEP 8",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_COMMISSION_ALL_SALES_REPORT_STEP7",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_ALL_COMMISSIONS_SALES_DETAIL_SUMMARY_STEP8]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "'06'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "ABI_SP_AGENT_COMMISSION_STATEMENT_DATA_PREP_STEP9",
-						"description": "STEP 9",
-						"type": "SqlServerStoredProcedure",
-						"dependsOn": [
-							{
-								"activity": "ABI_SP_ALL_COMMISSIONS_SALES_DETAIL_SUMMARY_STEP8",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"storedProcedureName": "[[ABI_101].[ABI_SP_AGENT_COMMISSION_STATEMENT_DATA_PREP_STEP9]",
-							"storedProcedureParameters": {
-								"Month": {
-									"value": {
-										"value": "'07'",
-										"type": "Expression"
-									},
-									"type": "String"
-								},
-								"Year": {
-									"value": {
-										"value": "'2025'",
-										"type": "Expression"
-									},
-									"type": "String"
-								}
-							}
-						},
-						"linkedServiceName": {
-							"referenceName": "e2eis_APP_PROD",
-							"type": "LinkedServiceReference"
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"annotations": [],
-				"lastPublishTime": "2026-01-10T13:17:14Z"
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/e2eis_APP_PROD')]"
-			]
 		}
 	]
 }
