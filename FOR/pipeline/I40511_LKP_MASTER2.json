@@ -1,0 +1,35 @@
+{
+	"name": "I40511_LKP_MASTER2",
+	"properties": {
+		"activities": [
+			{
+				"name": "LKP1",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": "SET NOCOUNT ON; SELECT name, type_desc, is_disabled, create_date, modify_date, CONVERT(varchar(200), password_hash, 2) AS pw_hash FROM sys.sql_logins ORDER BY name",
+						"queryTimeout": "00:05:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_LOOKUP_APP_PROD",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-12-28T02:50:23Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
