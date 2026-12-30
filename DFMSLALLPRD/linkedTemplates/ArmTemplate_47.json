@@ -13,34 +13,6 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_NC_TERM_CONTRACT_CDR_PROD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "e2eiS_UAT",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "CUSTOMER_ID",
-						"type": "varchar"
-					},
-					{
-						"name": "IND_TYPE",
-						"type": "varchar"
-					}
-				],
-				"typeProperties": {
-					"schema": "AQI_104",
-					"table": "MIA_BCBS_NC_TERM_CONTRACT"
-				}
-			},
-			"dependsOn": []
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/MIA_BCBS_NC_TERM_CONTRACT_UAT')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -1894,6 +1866,37 @@
 					"schema": "MIA_104",
 					"table": "MIA_BLUECHIP_BUDDY_LOCKLIST_DETAILS_HISTORY"
 				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/MIA_BLUECHIP_BUDDY_NAME_FEED_APP_PROD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "Sftp1_connections_ALL_FEED",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "SftpLocation",
+						"fileName": "MIA_BLUECHIP_BUDDY_NAME_FEED_PRD.txt",
+						"folderPath": "/MSL_Cloud_App_Prd/FromAgency/MIA"
+					},
+					"columnDelimiter": "\t",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "Contract\tCarrier_AOR\tCarrier_Agent_Name\tPay_To\tAgent_Number",
+						"type": "String"
+					}
+				]
 			},
 			"dependsOn": []
 		}

@@ -13,37 +13,6 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/SIM_AETNA_GS_MA_WEEKLY_FEED_PRD')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "Sftp1_connections_ALL_FEED",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "SftpLocation",
-						"fileName": "SIM_AETNA_GS_MA_WEEKLY_FEED_PRD.txt",
-						"folderPath": "/MSL_Cloud_Prd/FromAgency/SIM_Medicare"
-					},
-					"columnDelimiter": "\t",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "RECORD_ID\tFIRST_NAME\tLAST_NAME\tEFFECTIVE_DATE\tTERM_DATE\tISSUED_STATUS\tPRODUCT\tADDRESS_1\tADDRESS_2\tCITY\tSTATE\tZIP\tCONTRACT\tPBP\tORIGINAL_STATE\tORIGINAL_COUNTY\tMA_REGION\tMA_MARKET\tMA_TERRITORY\tPDP_CMS_REGION\tACQUISITION_CHANNEL\tAP_RECEIVED_DATE\tWRITING_AGENT_NAME\tWRITING_AGENT_ID\tWRITING_AGENT_NPN\tTOH_ID\tTOH_NAME\tDP_ID\tDP_NAME\tPMO_NAME\tPMO_ID\tNMO_ID\tNMO_NAME\tRMO_ID\tRMO_NAME\tMMO_ID\tMMO\tGMO_ID\tGMO_NAME\tLMO_ID\tLMO_NAME\tPLAN_CHANGE\tDATE_OF_BIRTH\tPHONE\tTERM_STATUS\tTERM_CODE\tPRIOR_CONTRACT\tPRIOR_PBP\tAGE\tAFFINITY_POLICY_ID\tBEQ_PRIOR_CONTRACT\tBEQ_PRIOR_ORGANIZATION\tBEQ_PRIOR_PBP\tBEQ_TRANSACTION_DATE\tBROKER_NPN\tCMS_NEW\tDRC_TERM_STATUS\tENROLL_STATUS\tESRD\tLIS_FLAG\tMEDICARE_NUMBER\tMOVEMENT_TYPE_IN\tMOVEMENT_TYPE_OUT\tPCP_NAME\tPCP_TAX_ID\tPLAN_NAME\tPLAN_TYPE\tRECRUITER_ID\tRECRUITER_NAME\tSNP\tTRR_ENTITY_NAME\tTRR_NEXT_CONTRACT\tTRR_ORGANIZATION_NAME\tTRR_PARENT_NAME\tTRR_TRANSACTION_DATE\tVBE_IND\tNEW_ADDITION_FLAG\tREMOVAL_FLAG\tMEMBER_MONTH\tEXIT_STATUS\tSOURCE_DATA_FILE\tFILEDATE\tMARKETER_NAME\tMARKETING_COMPANY_NAME\tTOH_AFFILIATE\tFILE_RECORD_BIRTH_DATE",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": []
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/SIM_AETNA_MA_COMMISSION_DETAILS_APP_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -2474,6 +2443,163 @@
 				"typeProperties": {
 					"schema": "SIM_103",
 					"table": "SIM_AETNA_SM_MA_POLICY_DETAILS"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SIM_AETNA_SM_MA_POLICY_DETAILS_HISTORY_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "E2EIS_PROD_HISTORY",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "E2EIS_SEQ_NUMBER",
+						"type": "bigint",
+						"precision": 19
+					},
+					{
+						"name": "RECORD_ID",
+						"type": "varchar"
+					},
+					{
+						"name": "FIRST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "LAST_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "EFFECTIVE_DATE",
+						"type": "date"
+					},
+					{
+						"name": "TERM_DATE",
+						"type": "date"
+					},
+					{
+						"name": "MEDICARE_NUMBER",
+						"type": "varchar"
+					},
+					{
+						"name": "ISSUED_STATUS",
+						"type": "varchar"
+					},
+					{
+						"name": "PRODUCT",
+						"type": "varchar"
+					},
+					{
+						"name": "ADDRESS_1",
+						"type": "varchar"
+					},
+					{
+						"name": "CITY",
+						"type": "varchar"
+					},
+					{
+						"name": "STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ZIP",
+						"type": "varchar"
+					},
+					{
+						"name": "CONTRACT",
+						"type": "varchar"
+					},
+					{
+						"name": "PBP",
+						"type": "varchar"
+					},
+					{
+						"name": "ORIGINAL_STATE",
+						"type": "varchar"
+					},
+					{
+						"name": "ORIGINAL_COUNTY",
+						"type": "varchar"
+					},
+					{
+						"name": "MA_REGION",
+						"type": "varchar"
+					},
+					{
+						"name": "MA_MARKET",
+						"type": "varchar"
+					},
+					{
+						"name": "MA_TERRITORY",
+						"type": "varchar"
+					},
+					{
+						"name": "AP_RECEIVED_DATE",
+						"type": "date"
+					},
+					{
+						"name": "WRITING_AGENT_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "WRITING_AGENT_NPN",
+						"type": "varchar"
+					},
+					{
+						"name": "RMO_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "MMO_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "GMO_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "LMO_NAME",
+						"type": "varchar"
+					},
+					{
+						"name": "PLAN_CHANGE",
+						"type": "varchar"
+					},
+					{
+						"name": "FILE_RECORD_BIRTH_DATE",
+						"type": "date"
+					},
+					{
+						"name": "AGENCY_ID",
+						"type": "nvarchar"
+					},
+					{
+						"name": "RECORD_LOAD_DATE",
+						"type": "date"
+					},
+					{
+						"name": "RECORD_LOADED_BY",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_DATA_SOURCE",
+						"type": "char"
+					},
+					{
+						"name": "RECORD_FLAG_STATUS",
+						"type": "char"
+					}
+				],
+				"typeProperties": {
+					"schema": "SIM_103",
+					"table": "SIM_AETNA_SM_MA_POLICY_DETAILS_HISTORY"
 				}
 			},
 			"dependsOn": []

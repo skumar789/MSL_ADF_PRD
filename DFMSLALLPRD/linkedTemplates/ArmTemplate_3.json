@@ -13,163 +13,6 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/ABI_AGENCY_PAYEE_DETAILS_DEV')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "E2EIS_DEV",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "E2EIS_SEQ_NUMBER",
-						"type": "bigint",
-						"precision": 19
-					},
-					{
-						"name": "CONTRACT_YEAR",
-						"type": "nvarchar"
-					},
-					{
-						"name": "EMPLOYEE_TYPE",
-						"type": "nvarchar"
-					},
-					{
-						"name": "EMPLOYEE_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "FULL_NAME",
-						"type": "nvarchar"
-					},
-					{
-						"name": "PRIMARY_ROLE",
-						"type": "nvarchar"
-					},
-					{
-						"name": "MONTHLY_RENEWAL_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "PRE_ACA_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "LTL_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "MED_SUP_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "DENTAL_NEWSALE_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "ACA_NEWSALE_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "GROUP_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "ANCILLARY_RENEWAL_WRITING_AGENT_COMP_TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "PAYROLL_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "PAYEE_EMPLOYEE_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "PAYEE_NAME",
-						"type": "nvarchar"
-					},
-					{
-						"name": "MAIN_UPLINE_EMPLOYEE_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "MAIN_UPLINE_FULL_NAME",
-						"type": "nvarchar"
-					},
-					{
-						"name": "ROLE_END_DATE",
-						"type": "nvarchar"
-					},
-					{
-						"name": "ROLE_END_REASON",
-						"type": "nvarchar"
-					},
-					{
-						"name": "ALL_SALES_PAYEE",
-						"type": "nvarchar"
-					},
-					{
-						"name": "SUBMITTING_AGENT",
-						"type": "nvarchar"
-					},
-					{
-						"name": "SECONDARY_ROLE",
-						"type": "nvarchar"
-					},
-					{
-						"name": "DEPARTMENT_ENTITY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "DEPARTMENT_NAME",
-						"type": "nvarchar"
-					},
-					{
-						"name": "HEALTH_ACA_EMPLOYEE TIER",
-						"type": "nvarchar"
-					},
-					{
-						"name": "PAYEE_EMAIL_ADDRESS",
-						"type": "nvarchar"
-					},
-					{
-						"name": "AGENCY_ID",
-						"type": "nvarchar"
-					},
-					{
-						"name": "RECORD_LOAD_DATE",
-						"type": "date"
-					},
-					{
-						"name": "RECORD_LOADED_BY",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_DATA_SOURCE",
-						"type": "char"
-					},
-					{
-						"name": "RECORD_FLAG_STATUS",
-						"type": "char"
-					},
-					{
-						"name": "ROLE_START_DATE",
-						"type": "date"
-					}
-				],
-				"typeProperties": {
-					"schema": "ABI_101",
-					"table": "ABI_AGENCY_PAYEE_DETAILS"
-				}
-			},
-			"dependsOn": []
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/ABI_AGENCY_PAYEE_DETAILS_HISTORY_APP_PROD')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -2443,6 +2286,37 @@
 				"schema": [
 					{
 						"name": "COMP_PERIOD\tACTION\tFREQUENCY\tCONTRACT ID_OR_GROUP NUMBER\tPRODUCT_ID\tCARRIER_COMP_TYPE\tADJUSTMENT_START_DATE\tADJUSTMENT_END_DATE\tACCOUNTING_START_DATE\tACCOUNTING_END_DATE\tCOMMISSION_STATEMENT_AGENT_CODE\tWRITING_AGENT\tPAYEE_AOR\tPAYMENT\tCOMMENTS",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ABI_Agency_Onboarding_Feed_PRD')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "Sftp1_connections_ALL_FEED",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "SftpLocation",
+						"fileName": "ABI_Agency_Onboarding_Feed_PRD.txt",
+						"folderPath": "/MSL_Cloud_Prd/FromAgency/ABI"
+					},
+					"columnDelimiter": "\t",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "E2eis_Seq_Number\tAgency_Code\tAgency_Name\tAgency_Address\tAgency_Phone\tAgency_Email\tAgency_Primary_Contact_Name\tAgency_Secondary_Contact_Name\tAgency_Role\tAgency_E2EDS_Application_Access_Status\tAgency_Contract_Start_Date\tAgency_Contract_End_Date\tAgency_Contract_Renewal_Date\tAgency_Contract_Termination_Date\tAgency_Contract_Signed_By\tAgency_Primary_Login_Id\tAgency_Primary_Login_Password\tAgency_Logo\tAgency_Web_URL_Address\tAgency_ID\tRecord_Load_Date\tRecord_Loaded_By\tRecord_Data_Source\tRecord_Flag_Status",
 						"type": "String"
 					}
 				]
